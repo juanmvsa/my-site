@@ -321,6 +321,32 @@ the records proxied: it is what keeps the apex in the zone's analytics, and it
 coexists with `demos.juan-vasquez.com` (a *different* proxied record pointing
 at Fly) without either interfering with the other.
 
+### Edge path allowlist and bot settings
+
+Three things in the Cloudflare dashboard, invisible from this repo, shape what
+reaches the site:
+
+- A **WAF custom rule** named "personal site: block paths the site does not
+  serve" (added 28 Nov 2026) answers **403 at the edge** for any path on
+  `juan-vasquez.com` that is not `/`, `/index.html`, `/404.html`, `/robots.txt`,
+  `/sitemap.xml`, `/favicon.ico`, `/geo`, `/api/visits`, `/admin`, or under
+  `/admin/`, `/styles/`, `/scripts/`, `/images/`, `/files/` or `/cdn-cgi/`. In
+  the week before it was added the apex took about 6,200 probe 404s against
+  about 1,400 successful responses. **A new top-level path — a new page, folder
+  or Pages Function route — returns 403 on the live domain until it is added to
+  that rule** (Security → WAF → Custom rules). It works under
+  `wrangler pages dev` and on `my-site-3rd.pages.dev`, so a 403 only on the
+  custom domain means the rule, not the deploy. A mistyped top-level URL now
+  gets Cloudflare's block page instead of `404.html`; unknown paths inside the
+  allowed folders still get `404.html`.
+- **Bot Fight Mode** and **Block AI bots** are on for the whole zone.
+- `content/robots.txt` disallows AI-training crawlers and `/admin/`. Without a
+  file at the origin, Cloudflare serves its own comment-only policy file at
+  `/robots.txt`, which disallows nothing.
+
+The same zone carries a matching rule for `demos.juan-vasquez.com`; each rule is
+scoped to its own hostname.
+
 **Do not point this domain back at GitHub Pages.** That was the previous setup
 and it broke: GitHub issues its custom-domain certificate over an HTTP-01
 challenge that Cloudflare's proxy intercepts, so no certificate was ever
