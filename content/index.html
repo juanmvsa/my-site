@@ -572,7 +572,9 @@
   console.log('Language toggle script loading...');
 
   // Language switching with HTML as English source of truth
-  let currentLanguage = localStorage.getItem('language') || 'en';
+  // a link can ask for a language with ?lang=es or ?lang=en; it wins over the remembered one, which it does not change.
+  const askedLanguage = new URLSearchParams(window.location.search).get('lang');
+  let currentLanguage = ['es', 'en'].includes(askedLanguage) ? askedLanguage : localStorage.getItem('language') || 'en';
   console.log('Initial language:', currentLanguage);
 
   // Store original HTML content for English (single source of truth)
