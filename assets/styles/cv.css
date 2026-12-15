@@ -289,7 +289,9 @@ ol.pubs li::before {
   .reach a { text-decoration: none; }
 
   section { grid-template-columns: 1in minmax(0, 1fr); column-gap: 16pt; padding: 10pt 0 5pt; }
-  section > h2 { position: static; font-size: 10.5pt; }
+  /* the title takes only the first row: spanning every row, its break-after: avoid
+     would keep the whole section on one page and push it past any page it does not fit. */
+  section > h2 { position: static; grid-row: 1; font-size: 10.5pt; }
   h3 { margin: 6pt 0 4pt; font-size: 9pt; }
 
   .job, .entry { margin-bottom: 5pt; }

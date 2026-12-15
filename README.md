@@ -133,7 +133,7 @@ To modify English content, edit the HTML directly in `content/index.html`.
 
 ### Update the CVs
 
-The résumé (English and Spanish) and the academic CV are web pages, and each
+The résumé and the academic CV, each in English and Spanish, are web pages, and each
 page is also the source of its PDF:
 
 | Page | Source | PDF |
@@ -141,14 +141,14 @@ page is also the source of its PDF:
 | `/cv/` | `content/cv/index.html` | `files/cv/juan_vasquez_resume_en.pdf` |
 | `/cv/es/` | `content/cv/es/index.html` | `files/cv/juan_vasquez_resume_es.pdf` |
 | `/cv/academic/` | `content/cv/academic/index.html` | `files/cv/juan_vasquez_academic_cv.pdf` |
+| `/cv/academic/es/` | `content/cv/academic/es/index.html` | `files/cv/juan_vasquez_academic_cv_es.pdf` |
 
-1. Edit the page in `content/cv/`. Keep the English and Spanish résumés saying
-   the same thing, and the academic CV's shared facts (jobs, dates, degrees) in
+1. Edit the page in `content/cv/`. Keep each English page and its Spanish
+   counterpart saying the same thing, and the academic CV's shared facts (jobs, dates, degrees) in
    step with the résumé.
 2. Run `make`. It re-prints any PDF whose page or `assets/styles/cv.css` changed,
    using headless Brave (override with `make CHROME=/path/to/chromium`). Check the
-   page count did not grow: `pdfinfo files/cv/*.pdf | grep Pages` (6, 3 and 3,
-   academic first).
+   page count did not grow: `pdfinfo files/cv/*.pdf | grep Pages` (academic 6, Spanish academic 7, résumés 3 each).
 3. Update the "Last updated" date in the page footer (and, for the academic CV,
    in its `@page` footer), then `make deploy` and commit the page and its PDF.
 

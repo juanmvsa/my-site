@@ -1,9 +1,9 @@
 .PHONY: all clean serve deploy pdfs
 
-# cv pages are served as web pages at /cv/, /cv/es/ and /cv/academic/.
+# cv pages are served as web pages at /cv/, /cv/es/, /cv/academic/ and /cv/academic/es/.
 # each one's pdf is printed from the same html (its print stylesheet), so the two cannot drift.
-CV_PAGES := build/cv/index.html build/cv/es/index.html build/cv/academic/index.html
-CV_PDFS := files/cv/juan_vasquez_resume_en.pdf files/cv/juan_vasquez_resume_es.pdf files/cv/juan_vasquez_academic_cv.pdf
+CV_PAGES := build/cv/index.html build/cv/es/index.html build/cv/academic/index.html build/cv/academic/es/index.html
+CV_PDFS := files/cv/juan_vasquez_resume_en.pdf files/cv/juan_vasquez_resume_es.pdf files/cv/juan_vasquez_academic_cv.pdf files/cv/juan_vasquez_academic_cv_es.pdf
 CV_STYLE := assets/styles/cv.css $(wildcard assets/styles/fonts/*.woff2)
 
 # any chromium browser prints the pdfs; override with `make CHROME=/path/to/chrome`.
@@ -72,6 +72,9 @@ files/cv/juan_vasquez_resume_es.pdf: build/cv/es/index.html $(CV_STYLE) | build/
 	$(print_pdf)
 
 files/cv/juan_vasquez_academic_cv.pdf: build/cv/academic/index.html $(CV_STYLE) | build/styles build/scripts
+	$(print_pdf)
+
+files/cv/juan_vasquez_academic_cv_es.pdf: build/cv/academic/es/index.html $(CV_STYLE) | build/styles build/scripts
 	$(print_pdf)
 
 build/scripts: assets/scripts/*.js content/translations.js
