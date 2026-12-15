@@ -271,7 +271,6 @@ ol.pubs b { color: var(--strong); }
   /* résumé lists (publications, honors): the same small dot. */
   section > ul { list-style: none; padding-left: 0; }
   section > ul li { position: relative; padding-left: 18px; margin-bottom: 18px; }
-  .pub-sep { display: none; }
 }
 
 /* academic publications: title, then authors, then venue and year, each on its own line. */
@@ -379,6 +378,10 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .job li .detail ul.points li { display: block; position: relative; padding: 0 0 0 16px; border: 0; margin: 0 0 6px; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
   .job li .detail ul.points li:last-child { margin-bottom: 0; }
   .job li .detail ul.points li::before { content: ""; display: block; position: absolute; left: 2px; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); opacity: 0.8; }
+
+  /* plain lists (the résumés' honors) use the same small dot and text level as points. */
+  section > ul li { padding-left: 16px; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+  section > ul li::before { top: 0.72em; width: 4px; height: 4px; opacity: 0.8; }
 
   /* publications follow the same levels: bright title, regular authors, dim venue. */
   ol.pubs a.pub-title { font-size: 17px; font-weight: 550; color: var(--strong); }
@@ -517,12 +520,20 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   /* résumés hold to three pages: a slightly smaller type, a narrower title column,
      and skill labels run into their lines instead of sitting above them. */
   .cv-resume { page: resume; font-size: 9pt; line-height: 1.4; }
-  .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 8pt 0 4pt; }
-  .cv-resume .job + .job { margin-top: 4pt; padding-top: 4pt; }
+  .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0 3pt; }
+  .cv-resume .job + .job { margin-top: 3pt; padding-top: 3pt; }
   .cv-resume .note, .cv-resume .entry .where { font-size: 9pt; }
   .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 2pt; }
   .cv-resume .skills p { margin-bottom: 3pt; }
   .cv-resume .skills b { display: inline; font-size: inherit; }
+  /* the résumés' education and publications follow the academic layout, set tighter. */
+  .cv-resume #education .job + .job { margin-top: 3pt; padding-top: 3pt; }
+  .cv-resume dl.facts { margin-top: 0; }
+  .cv-resume ol.pubs { padding-left: 1.9em; }
+  /* a long achievement may continue on the next page, two lines at least on each side. */
+  .cv-resume .job li { break-inside: auto; orphans: 2; widows: 2; }
+  .cv-resume ol.pubs li { margin-bottom: 2pt; }
+  .cv-resume .skills .skill-row { margin-bottom: 2pt; }
 }
 
 @page resume { margin: 0.45in 0.5in 0.5in; }
