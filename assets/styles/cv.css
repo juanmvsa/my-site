@@ -244,11 +244,23 @@ ol.pubs b { color: var(--strong); }
 }
 
 /* lists, on screen: each achievement's lead-in sits on its own line as a small heading,
-   the detail beneath it, grouped by a rule instead of a dot. the pdf keeps run-in lead-ins
+   the detail beneath it, marked by a small dim dot. the pdf keeps run-in lead-ins
    so the résumés stay at three pages. */
 @media screen {
   .job ul { list-style: none; padding-left: 0; margin-top: 16px; }
-  .job li { padding-left: 16px; border-left: 2px solid var(--rule); margin-bottom: 18px; }
+  .job li { position: relative; padding-left: 18px; margin-bottom: 18px; }
+  /* a very discreet bullet: a small dim dot level with the lead-in. */
+  .job li::before, section > ul li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.68em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--faint);
+    opacity: 0.7;
+  }
   .job li:last-child { margin-bottom: 0; }
   .job li > b:first-child { display: block; margin-bottom: 2px; font-size: 16px; }
 
@@ -256,9 +268,9 @@ ol.pubs b { color: var(--strong); }
   .entry { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); }
   section > h2 + .entry, h3 + .entry { border-top: 0; padding-top: 0; }
 
-  /* résumé lists (publications, honors): the same rule instead of a dot. */
+  /* résumé lists (publications, honors): the same small dot. */
   section > ul { list-style: none; padding-left: 0; }
-  section > ul li { padding-left: 16px; border-left: 2px solid var(--rule); margin-bottom: 18px; }
+  section > ul li { position: relative; padding-left: 18px; margin-bottom: 18px; }
   .pub-sep { display: none; }
 }
 
