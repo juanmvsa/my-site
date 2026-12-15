@@ -494,6 +494,41 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   section > h2 { top: calc(var(--pin-top, 58px) + 12px); }
 }
 
+/* ---------- the education look everywhere: mono keys beside their text, set in from a hairline ---------- */
+@media screen {
+  /* an achievement list becomes a block of labeled facts, like an education entry's notes. */
+  .job > ul:has(> li > b:first-child) { display: grid; row-gap: 14px; margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 1px solid var(--rule); }
+  .job > ul > li:has(> b:first-child) { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 0; border: 0; }
+  .job > ul > li:has(> b:first-child)::before { display: none; }
+  .job li > b:first-child { display: block; margin: 0; padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .job li .detail ul.points { display: grid; row-gap: 6px; }
+  .job li .detail ul.points li { padding: 0; margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .job li .detail ul.points li::before { display: none; }
+
+  /* a plain list under a role (volunteering) is set in the same way, without bullets. */
+  .job > ul:not(:has(> li > b:first-child)) { display: grid; row-gap: 6px; margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 1px solid var(--rule); }
+  .job > ul > li:not(:has(> b:first-child)) { padding: 0; margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .job > ul > li:not(:has(> b:first-child))::before { display: none; }
+
+  /* skills: one block of facts, the group as the key and the tools run together. */
+  .skills .skill-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 4px 0 4px 14px; border-top: 0; border-left: 1px solid var(--rule); }
+  .skills .skill-row:first-of-type { padding-top: 2px; }
+  .skills .skill-row + .skill-row { padding-top: 10px; }
+  .skills .skill-row > b { margin: 0; padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .skills ul.points { columns: auto; display: block; }
+  .skills ul.points li { display: inline; padding: 0; margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .skills ul.points li::before { display: none; }
+  .skills ul.points li + li::before { content: " · "; display: inline; position: static; width: auto; height: auto; background: none; border-radius: 0; opacity: 1; color: var(--faint); }
+
+  /* publications sit in ruled rows like the schools. */
+  ol.pubs li { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); }
+  h3 + ol.pubs > li:first-child, section > h2 + ol.pubs > li:first-child { border-top: 0; padding-top: 0; }
+  ol.pubs li::before { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; }
+}
+@media screen and (max-width: 760px) {
+  .job > ul > li:has(> b:first-child), .skills .skill-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+}
+
 @media print {
   :root {
     color-scheme: light;
@@ -553,6 +588,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .venue-sub::before, .what .where::before { content: " · "; }
   .job .detail, .detail ul.points, .detail ul.points li { display: inline; margin: 0; padding: 0; }
   .detail ul.points li + li::before { content: " "; }
+  .job li > b:first-child::after { content: "."; }
   dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8pt; margin: 2pt 0 0; font-size: 9pt; }
   dl.facts dt { font: 400 7pt/1.9 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
   dl.facts dd { margin: 0; }
