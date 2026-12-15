@@ -523,7 +523,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0 3pt; }
   .cv-resume .job + .job { margin-top: 3pt; padding-top: 3pt; }
   .cv-resume .note, .cv-resume .entry .where { font-size: 9pt; }
-  .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 2pt; }
+  .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 1.5pt; }
   .cv-resume .skills p { margin-bottom: 3pt; }
   .cv-resume .skills b { display: inline; font-size: inherit; }
   /* the résumés' education and publications follow the academic layout, set tighter. */
@@ -534,6 +534,13 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .cv-resume .job li { break-inside: auto; orphans: 2; widows: 2; }
   .cv-resume ol.pubs li { margin-bottom: 2pt; }
   .cv-resume .skills .skill-row { margin-bottom: 2pt; }
+  /* résumé honors: the role label runs in before the venue, one line per item. */
+  .cv-resume #honors .kicker { display: inline; }
+  .cv-resume #honors .kicker::after { content: " · "; }
+  .cv-resume #honors .entry { padding: 0.5pt 0; }
+  .cv-resume #honors h3 { display: none; }
+  /* the spanish résumé runs longer: a hair less leading keeps it at three pages. */
+  html[lang="es"] .cv-resume { line-height: 1.36; }
 }
 
 @page resume { margin: 0.45in 0.5in 0.5in; }
