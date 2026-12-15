@@ -60,39 +60,39 @@
 <div class="job">
   <div class="job-head"><span class="what"><span class="kicker">Generative AI Technical Lead</span><span class="venue venue-job">Datalab</span><span class="where">Mexico (remote)</span></span><span class="dates">May 2026 – present</span></div>
   <ul>
-    <li><b>Neurosymbolic platform.</b>
+    <li><b>Neurosymbolic platform</b>
       <div class="detail"><ul class="points">
         <li>Designed, built, and evaluated from scratch a platform that generates technical process documentation for a regulated industry, cutting preparation time from weeks to minutes.</li>
         <li>Flow: task specification → LLM drafting → validation with deterministic rules → rendering → quality control → complete document package.</li>
       </ul></div>
     </li>
-    <li><b>Drafting and validation.</b>
+    <li><b>Drafting and validation</b>
       <div class="detail"><ul class="points">
         <li>The LLM (Claude API, with structured outputs and <i>prompt caching</i>) drafts only Markdown and JSON content, validated against per-document-class schemas.</li>
         <li>A deterministic program fixes the structure and a closed design system renders the final documents.</li>
         <li>When the content cites a regulation, the platform retrieves it from a confidential corpus and verifies that it matches the source (RAG).</li>
       </ul></div>
     </li>
-    <li><b>Two-layer quality control.</b>
+    <li><b>Two-layer quality control</b>
       <div class="detail"><ul class="points">
         <li>Deterministic checks of structure, layout, and length reject any truncated or malformed document before human review; this is how I found that documents truncated by the token limit were being delivered as complete.</li>
         <li>A multimodal judge (<i>LLM-as-judge</i>) evaluates the image of each page, and only rejected pages are regenerated.</li>
       </ul></div>
     </li>
-    <li><b>Production.</b>
+    <li><b>Production</b>
       <div class="detail"><ul class="points">
         <li>Docker on Fly.io, Terraform, and checkpoints for long-running jobs.</li>
         <li>More than 160 test files, pixel-by-pixel visual regression, and offline evaluation in GitHub Actions before every deployment.</li>
         <li>I quantified <i>prompt caching</i> per call type and, based on that measurement, set as a parameter the reuse threshold above which caching lowers the cost per run.</li>
       </ul></div>
     </li>
-    <li><b>Production audit.</b>
+    <li><b>Production audit</b>
       <div class="detail"><ul class="points">
         <li>Analyzed 50 runs (June–July 2026): of the 42 with a verdict, the judge approved 24 (<span class="num">57%</span>).</li>
         <li>Found that rejected runs were delivered the same way as approved ones, a survivorship bias from failures without a verdict, and five mixed versions of the evaluator; proposed separating verdict from delivery status and versioning every run.</li>
       </ul></div>
     </li>
-    <li><b>Sampling design.</b>
+    <li><b>Sampling design</b>
       <div class="detail"><ul class="points">
         <li>Sampling plan for a public tender: <span class="num">2,400</span> surveys stratified by city, <span class="num">95%</span> confidence, ±2 percentage-point margin of error, and statistical power ≥ <span class="num">80%</span>, validated with two independent methods.</li>
       </ul></div>
@@ -103,25 +103,25 @@
 <div class="job">
   <div class="job-head"><span class="what"><span class="kicker">Conversational AI Technical Lead</span><span class="venue venue-job">Neurona</span><span class="where">Mexico (remote, part-time)</span></span><span class="dates">December 2023 – May 2026</span></div>
   <ul>
-    <li><b>Conversational agent.</b>
+    <li><b>Conversational agent</b>
       <div class="detail"><ul class="points">
         <li>Led the development of a conversational AI agent that gives companies a confidential 24/7 guidance channel for people experiencing workplace violence, from its first version through production, where every answer cites the protocol it relies on.</li>
       </ul></div>
     </li>
-    <li><b>Team leadership.</b>
+    <li><b>Team leadership</b>
       <div class="detail"><ul class="points">
         <li>Coordinated a team of up to 10 people with data, engineering, and sexual-harassment-prevention backgrounds.</li>
         <li>With the specialists, I turned the care protocols into acceptance criteria that every answer must meet, and those criteria defined the reference set against which every version of the agent is evaluated before deployment.</li>
       </ul></div>
     </li>
-    <li><b>RAG.</b>
+    <li><b>RAG</b>
       <div class="detail"><ul class="points">
         <li>Designed the retrieval-augmented generation (RAG) architecture from those criteria.</li>
         <li>Because the specialist-curated knowledge base is bounded, an in-memory FAISS vector index was enough and avoided depending on external services; that index feeds an agent based on Llama 3.3.</li>
         <li>The agent cited the correct source in <span class="num">100%</span> of evaluation queries and covered <span class="num">93%</span> of the expected keywords; the remaining gap was in the wording, not the retrieval, so I iterated on the prompts rather than the index.</li>
       </ul></div>
     </li>
-    <li><b>Production and monitoring.</b>
+    <li><b>Production and monitoring</b>
       <div class="detail"><ul class="points">
         <li>Put the agent into production on vLLM, behind a FastAPI API with guardrails that block answers outside the protocol, with experiments in MLflow and regression tests in GitHub Actions.</li>
         <li>Monitoring of latency, retrieval failures, and query drift detects, before users do, when an answer stops being grounded in the correct source, and periodic reindexing with Airflow incorporates the specialists' updates.</li>
@@ -133,13 +133,13 @@
 <div class="job">
   <div class="job-head"><span class="what"><span class="kicker">Independent Consultant</span><span class="venue venue-job">Contract projects with private companies</span><span class="where">Mexico (remote)</span></span><span class="dates">2021 – present</span></div>
   <ul>
-    <li><b>Databricks data platforms.</b>
+    <li><b>Databricks data platforms</b>
       <div class="detail"><ul class="points">
         <li>Implemented several clients' data platforms on Databricks, with Delta Lake for ingestion and transformation, Unity Catalog for data governance, and Workflows for scheduled jobs.</li>
         <li>Business teams consume the results in Databricks SQL dashboards, so every metric they see comes from the same governed table that feeds the models.</li>
       </ul></div>
     </li>
-    <li><b>Models in production.</b>
+    <li><b>Models in production</b>
       <div class="detail"><ul class="points">
         <li>Deployed predictive models in batch, online, or streaming mode, depending on the frequency the business needed.</li>
         <li>The lifecycle is managed in MLflow and Model Registry, Feature Store ensures training and inference share the same computations, and automated retraining with Kubeflow Pipelines, Airflow, and GitHub Actions responds to degradation observed in monitoring rather than to a fixed schedule.</li>
@@ -151,7 +151,7 @@
 <div class="job">
   <div class="job-head"><span class="what"><span class="kicker">PhD Researcher (ML and NLP)</span><span class="venue venue-job">University of Colorado Boulder</span><span class="where">USA (in person)</span></span><span class="dates">August 2023 – December 2026</span></div>
   <ul>
-    <li><b>GPU audio pipeline.</b>
+    <li><b>GPU audio pipeline</b>
       <div class="detail"><ul class="points">
         <li>Developed a GPU-accelerated pipeline over <span class="num">1 TB</span> of podcast audio that combines transcription with WhisperX, speaker diarization with pyannote.audio, and 8 transformer classifiers, with experiment tracking in Weights &amp; Biases.</li>
         <li>Compilation with torch.compile and BFloat16 quantization on H100/A100 GPUs cut runtime <span class="num">4.5×</span>.</li>
@@ -159,18 +159,18 @@
         <li>The paper presenting the software is in final preparation for the journal SoftwareX.</li>
       </ul></div>
     </li>
-    <li><b>Conceptual metaphors.</b>
+    <li><b>Conceptual metaphors</b>
       <div class="detail"><ul class="points">
         <li>Applied the pipeline to more than 21 podcast series to extract linguistic metaphors without supervision and cluster them into the conceptual metaphors that reveal each outlet's framing, after deduplicating content with a semantic-similarity detector in SentenceTransformers (50 to <span class="num">100×</span> faster on GPU).</li>
         <li>The analysis showed systematic framing differences between left- and right-leaning podcasts: the former tend to conceptualize media news as a weapon, while the latter describe the economy as a system subject to vertical changes.</li>
       </ul></div>
     </li>
-    <li><b>Mentoring.</b>
+    <li><b>Mentoring</b>
       <div class="detail"><ul class="points">
         <li>Mentored the lab's undergraduate and master's students in experimental design, code review, and scientific writing, and coordinated the annotation team that produced the evaluation datasets.</li>
       </ul></div>
     </li>
-    <li><b>AMR graphs and GNNs.</b>
+    <li><b>AMR graphs and GNNs</b>
       <div class="detail"><ul class="points">
         <li>Transformed <span class="num">11,000</span> documents into Abstract Meaning Representation (AMR) graphs and compared graph neural networks (GNNs) such as GAT (Graph Attention Network), GCN (Graph Convolutional Network), and GraphSAGE against baselines, with ablations and error analysis.</li>
         <li>That comparison set the lab's baselines for interpretable document classification with neurosymbolic architectures, and the ablations showed which parts of the graph carried signal and which only noise.</li>
@@ -182,12 +182,12 @@
 <div class="job">
   <div class="job-head"><span class="what"><span class="kicker">NLP Consultant</span><span class="venue venue-job">University of Arizona</span><span class="where">Mexico City, Mexico</span></span><span class="dates">March 2023 – August 2023</span></div>
   <ul>
-    <li><b>Multi-label classification.</b>
+    <li><b>Multi-label classification</b>
       <div class="detail"><ul class="points">
         <li>Built ETL pipelines over a multilingual corpus of <span class="num">61,000</span> news articles and fine-tuned transformer models (mBERT, multilingual BERT) for multi-label classification, reaching <span class="num">87%</span> macro F1 on Spanish-language news.</li>
       </ul></div>
     </li>
-    <li><b>Peer-reviewed research.</b>
+    <li><b>Peer-reviewed research</b>
       <div class="detail"><ul class="points">
         <li>Co-authored a peer-reviewed analysis (<a href="https://aclanthology.org/2023.case-1.1/">CASE, RANLP 2023</a>) on cross-country model transfer in low-resource settings with the University of Arizona research team.</li>
         <li>The study compared classical machine learning algorithms with LLMs and confirmed that BERT-style models performed best at identifying violent behavior by organized crime and state forces.</li>
@@ -199,7 +199,7 @@
 <div class="job">
   <div class="job-head"><span class="what"><span class="kicker">Software Developer (Computer Vision)</span><span class="venue venue-job">Abiogenesis Project – Fundación Cisneros</span><span class="where">Monterrey, Mexico</span></span><span class="dates">January 2021 – August 2021</span></div>
   <ul>
-    <li><b>Real-time computer vision.</b>
+    <li><b>Real-time computer vision</b>
       <div class="detail"><ul class="points">
         <li>Led the development of a real-time computer vision application that turns physical paintings into interactive experiences, deployed in gallery exhibitions.</li>
         <li>Curated and annotated the in-house dataset used to train the object detector.</li>
