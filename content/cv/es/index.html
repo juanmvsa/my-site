@@ -58,84 +58,174 @@
 <h2>Experiencia</h2>
 
 <div class="job">
-  <div class="job-head"><span class="job-title">Líder Técnico de IA Generativa</span><span class="dates">mayo 2026 – presente</span></div>
-  <div class="org">Datalab, México (remoto)</div>
+  <div class="job-head"><span class="what"><span class="kicker">Líder Técnico de IA Generativa</span><span class="venue venue-job">Datalab</span><span class="where">México (remoto)</span></span><span class="dates">mayo 2026 – presente</span></div>
   <ul>
-    <li><b>Plataforma neurosimbólica.</b> Diseñé, implementé y evalué desde cero una plataforma que genera documentación técnica de procesos para un sector regulado, reduciendo el tiempo de elaboración de semanas a minutos. Flujo: especificación de la tarea → redacción con LLM → validación con reglas determinísticas → renderizado → control de calidad → paquete completo de documentos.</li>
-    <li><b>Redacción y validación.</b> El LLM (API de Claude, con salidas estructuradas y <i>prompt caching</i>) redacta solo contenido en Markdown y JSON, validado contra esquemas por clase de documento. Un programa determinista fija la estructura y un sistema de diseño cerrado renderiza los documentos finales. Cuando el contenido cita una normativa, la plataforma la recupera de un corpus confidencial y verifica que coincida con la fuente (RAG).</li>
-    <li><b>Control de calidad en dos capas.</b> Verificaciones deterministas de estructura, diseño y extensión rechazan todo documento truncado o fuera de estructura antes de la revisión humana; así detecté que documentos truncados por el límite de tokens se entregaban como completos. Un juez multimodal (<i>LLM-as-judge</i>) evalúa la imagen de cada página y solo se regenera lo rechazado.</li>
-    <li><b>Producción.</b> Docker sobre Fly.io, Terraform y checkpoints para trabajos largos. Más de 160 archivos de prueba, regresión visual píxel a píxel y evaluación offline en GitHub Actions antes de cada despliegue. Cuantifiqué el <i>prompt caching</i> por tipo de llamada y, con esa medición, fijé como parámetro el umbral de reutilización a partir del cual el caché reduce el costo por corrida.</li>
-    <li><b>Auditoría de producción.</b> Analicé 50 corridas (junio–julio 2026): de 42 con veredicto, el juez aprobó 24 (57%). Detecté que las rechazadas se entregaban igual que las aprobadas, un sesgo de supervivencia por fallas sin veredicto y cinco versiones del evaluador mezcladas; propuse separar veredicto y estado de entrega, y versionar cada corrida.</li>
-    <li><b>Diseño muestral.</b> Plan de muestreo para una licitación pública: 2,400 encuestas estratificadas por ciudad, 95% de confianza, margen de ±2 puntos porcentuales y poder estadístico ≥ 80%, validado con dos métodos independientes.</li>
+    <li><b>Plataforma neurosimbólica.</b>
+      <div class="detail"><ul class="points">
+        <li>Diseñé, implementé y evalué desde cero una plataforma que genera documentación técnica de procesos para un sector regulado, reduciendo el tiempo de elaboración de semanas a minutos.</li>
+        <li>Flujo: especificación de la tarea → redacción con LLM → validación con reglas determinísticas → renderizado → control de calidad → paquete completo de documentos.</li>
+      </ul></div>
+    </li>
+    <li><b>Redacción y validación.</b>
+      <div class="detail"><ul class="points">
+        <li>El LLM (API de Claude, con salidas estructuradas y <i>prompt caching</i>) redacta solo contenido en Markdown y JSON, validado contra esquemas por clase de documento.</li>
+        <li>Un programa determinista fija la estructura y un sistema de diseño cerrado renderiza los documentos finales.</li>
+        <li>Cuando el contenido cita una normativa, la plataforma la recupera de un corpus confidencial y verifica que coincida con la fuente (RAG).</li>
+      </ul></div>
+    </li>
+    <li><b>Control de calidad en dos capas.</b>
+      <div class="detail"><ul class="points">
+        <li>Verificaciones deterministas de estructura, diseño y extensión rechazan todo documento truncado o fuera de estructura antes de la revisión humana; así detecté que documentos truncados por el límite de tokens se entregaban como completos.</li>
+        <li>Un juez multimodal (<i>LLM-as-judge</i>) evalúa la imagen de cada página y solo se regenera lo rechazado.</li>
+      </ul></div>
+    </li>
+    <li><b>Producción.</b>
+      <div class="detail"><ul class="points">
+        <li>Docker sobre Fly.io, Terraform y checkpoints para trabajos largos.</li>
+        <li>Más de 160 archivos de prueba, regresión visual píxel a píxel y evaluación offline en GitHub Actions antes de cada despliegue.</li>
+        <li>Cuantifiqué el <i>prompt caching</i> por tipo de llamada y, con esa medición, fijé como parámetro el umbral de reutilización a partir del cual el caché reduce el costo por corrida.</li>
+      </ul></div>
+    </li>
+    <li><b>Auditoría de producción.</b>
+      <div class="detail"><ul class="points">
+        <li>Analicé 50 corridas (junio–julio 2026): de 42 con veredicto, el juez aprobó 24 (<span class="num">57%</span>).</li>
+        <li>Detecté que las rechazadas se entregaban igual que las aprobadas, un sesgo de supervivencia por fallas sin veredicto y cinco versiones del evaluador mezcladas; propuse separar veredicto y estado de entrega, y versionar cada corrida.</li>
+      </ul></div>
+    </li>
+    <li><b>Diseño muestral.</b>
+      <div class="detail"><ul class="points">
+        <li>Plan de muestreo para una licitación pública: <span class="num">2,400</span> encuestas estratificadas por ciudad, <span class="num">95%</span> de confianza, margen de ±2 puntos porcentuales y poder estadístico ≥ <span class="num">80%</span>, validado con dos métodos independientes.</li>
+      </ul></div>
+    </li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-head"><span class="job-title">Líder Técnico de IA Conversacional</span><span class="dates">diciembre 2023 – mayo 2026</span></div>
-  <div class="org">Neurona, México (remoto, tiempo parcial)</div>
+  <div class="job-head"><span class="what"><span class="kicker">Líder Técnico de IA Conversacional</span><span class="venue venue-job">Neurona</span><span class="where">México (remoto, tiempo parcial)</span></span><span class="dates">diciembre 2023 – mayo 2026</span></div>
   <ul>
-    <li><b>Agente conversacional.</b> Dirigí el desarrollo de un agente de IA conversacional que ofrece a las empresas un canal confidencial 24/7 de orientación para personas que viven violencia laboral, desde su primera versión hasta su operación en producción, en la que cada respuesta cita el protocolo en que se apoya.</li>
-    <li><b>Liderazgo de equipo.</b> Coordiné un equipo de hasta 10 personas con perfiles de datos, ingeniería y prevención del acoso sexual. Con los especialistas convertí los protocolos de atención en criterios de aceptación que cada respuesta debe cumplir, y esos criterios definieron el conjunto de referencia contra el que se evalúa toda versión del agente antes de desplegarse.</li>
-    <li><b>RAG.</b> Planteé la arquitectura de generación aumentada por recuperación (RAG) a partir de esos criterios. Dado que la base de conocimientos, curada por los especialistas, es acotada, un índice vectorial en memoria con FAISS bastó y evitó depender de servicios externos; ese índice alimenta un agente basado en Llama 3.3. El agente citó la fuente correcta en el 100% de las consultas de evaluación y cubrió el 93% de las palabras clave esperadas; el margen restante estaba en la redacción, no en la recuperación, así que iteré sobre los prompts y no sobre el índice.</li>
-    <li><b>Producción y monitoreo.</b> Puse el agente en producción sobre vLLM, detrás de una API en FastAPI con guardrails que bloquean respuestas fuera del protocolo, con experimentos en MLflow y pruebas de regresión en GitHub Actions. El monitoreo de latencia, fallos de recuperación y cambios en las consultas detecta, antes que los usuarios, cuándo una respuesta deja de apoyarse en la fuente correcta, y el reindexado periódico con Airflow incorpora las actualizaciones de los especialistas.</li>
+    <li><b>Agente conversacional.</b>
+      <div class="detail"><ul class="points">
+        <li>Dirigí el desarrollo de un agente de IA conversacional que ofrece a las empresas un canal confidencial 24/7 de orientación para personas que viven violencia laboral, desde su primera versión hasta su operación en producción, en la que cada respuesta cita el protocolo en que se apoya.</li>
+      </ul></div>
+    </li>
+    <li><b>Liderazgo de equipo.</b>
+      <div class="detail"><ul class="points">
+        <li>Coordiné un equipo de hasta 10 personas con perfiles de datos, ingeniería y prevención del acoso sexual.</li>
+        <li>Con los especialistas convertí los protocolos de atención en criterios de aceptación que cada respuesta debe cumplir, y esos criterios definieron el conjunto de referencia contra el que se evalúa toda versión del agente antes de desplegarse.</li>
+      </ul></div>
+    </li>
+    <li><b>RAG.</b>
+      <div class="detail"><ul class="points">
+        <li>Planteé la arquitectura de generación aumentada por recuperación (RAG) a partir de esos criterios.</li>
+        <li>Dado que la base de conocimientos, curada por los especialistas, es acotada, un índice vectorial en memoria con FAISS bastó y evitó depender de servicios externos; ese índice alimenta un agente basado en Llama 3.3.</li>
+        <li>El agente citó la fuente correcta en el <span class="num">100%</span> de las consultas de evaluación y cubrió el <span class="num">93%</span> de las palabras clave esperadas; el margen restante estaba en la redacción, no en la recuperación, así que iteré sobre los prompts y no sobre el índice.</li>
+      </ul></div>
+    </li>
+    <li><b>Producción y monitoreo.</b>
+      <div class="detail"><ul class="points">
+        <li>Puse el agente en producción sobre vLLM, detrás de una API en FastAPI con guardrails que bloquean respuestas fuera del protocolo, con experimentos en MLflow y pruebas de regresión en GitHub Actions.</li>
+        <li>El monitoreo de latencia, fallos de recuperación y cambios en las consultas detecta, antes que los usuarios, cuándo una respuesta deja de apoyarse en la fuente correcta, y el reindexado periódico con Airflow incorpora las actualizaciones de los especialistas.</li>
+      </ul></div>
+    </li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-head"><span class="job-title">Consultor Independiente</span><span class="dates">2021 – presente</span></div>
-  <div class="org">Proyectos por contrato con empresas privadas, México (remoto)</div>
+  <div class="job-head"><span class="what"><span class="kicker">Consultor Independiente</span><span class="venue venue-job">Proyectos por contrato con empresas privadas</span><span class="where">México (remoto)</span></span><span class="dates">2021 – presente</span></div>
   <ul>
-    <li><b>Plataformas de datos en Databricks.</b> Implementé en Databricks la plataforma de datos de varios clientes, con Delta Lake para la ingesta y transformación, Unity Catalog para el gobierno de datos y Workflows para los trabajos programados. Los equipos de negocio consumen los resultados en tableros de Databricks SQL, de modo que cada indicador que ven proviene de la misma tabla gobernada que alimenta a los modelos.</li>
-    <li><b>Modelos en producción.</b> Desplegué modelos predictivos por lotes, en línea o en streaming, según la frecuencia que el negocio necesitaba. El ciclo de vida se gestiona en MLflow y Model Registry, Feature Store garantiza que entrenamiento e inferencia compartan los mismos cálculos, y el reentrenamiento automatizado con Kubeflow Pipelines, Airflow y GitHub Actions responde a la degradación observada en el monitoreo y no a un calendario fijo.</li>
+    <li><b>Plataformas de datos en Databricks.</b>
+      <div class="detail"><ul class="points">
+        <li>Implementé en Databricks la plataforma de datos de varios clientes, con Delta Lake para la ingesta y transformación, Unity Catalog para el gobierno de datos y Workflows para los trabajos programados.</li>
+        <li>Los equipos de negocio consumen los resultados en tableros de Databricks SQL, de modo que cada indicador que ven proviene de la misma tabla gobernada que alimenta a los modelos.</li>
+      </ul></div>
+    </li>
+    <li><b>Modelos en producción.</b>
+      <div class="detail"><ul class="points">
+        <li>Desplegué modelos predictivos por lotes, en línea o en streaming, según la frecuencia que el negocio necesitaba.</li>
+        <li>El ciclo de vida se gestiona en MLflow y Model Registry, Feature Store garantiza que entrenamiento e inferencia compartan los mismos cálculos, y el reentrenamiento automatizado con Kubeflow Pipelines, Airflow y GitHub Actions responde a la degradación observada en el monitoreo y no a un calendario fijo.</li>
+      </ul></div>
+    </li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-head"><span class="job-title">Investigador Doctoral (ML y PLN)</span><span class="dates">agosto 2023 – diciembre 2026</span></div>
-  <div class="org">University of Colorado Boulder, EE. UU.</div>
+  <div class="job-head"><span class="what"><span class="kicker">Investigador Doctoral (ML y PLN)</span><span class="venue venue-job">University of Colorado Boulder</span><span class="where">EE. UU.</span></span><span class="dates">agosto 2023 – diciembre 2026</span></div>
   <ul>
-    <li><b>Pipeline de audio en GPU.</b> Desarrollé un pipeline acelerado por GPU sobre 1 TB de audio de podcasts, que combina transcripción con WhisperX, identificación de hablantes con pyannote.audio y 8 clasificadores transformer, con seguimiento de experimentos en Weights &amp; Biases. La compilación con torch.compile y la cuantización a BFloat16 en GPUs H100/A100 redujeron el tiempo de ejecución 4.5 veces. El pipeline sustenta el análisis de metáforas conceptuales publicado como <a href="https://arxiv.org/abs/2608.06652">preprint en arXiv (2026)</a>. El artículo que presenta el software está en fase final de preparación para la revista SoftwareX.</li>
-    <li><b>Metáforas conceptuales.</b> Apliqué el pipeline a más de 21 series de podcasts para extraer metáforas lingüísticas sin supervisión y agruparlas en las metáforas conceptuales que revelan el encuadre de cada emisor, tras deduplicar el contenido con un detector de similitud semántica en SentenceTransformers (50 a 100 veces más rápido en GPU). El análisis mostró diferencias sistemáticas de encuadre entre podcasts de izquierda y de derecha; los primeros tienden a conceptualizar las noticias de los medios como un arma, mientras que los segundos describen la economía como un sistema sujeto a cambios verticales.</li>
-    <li><b>Mentoría.</b> Brindé mentoría a estudiantes de licenciatura y maestría del laboratorio en diseño experimental, revisión de código y redacción científica, y coordiné al equipo de anotación que produjo los conjuntos de datos de evaluación.</li>
-    <li><b>Grafos AMR y GNN.</b> Transformé 11,000 documentos en grafos de representación abstracta de significado (AMR, Abstract Meaning Representation) y comparé redes neuronales de grafos (GNN) como GAT (Graph Attention Network), GCN (Graph Convolutional Network) y GraphSAGE contra líneas base, con ablaciones y análisis de errores. Esa comparación fijó las líneas base del laboratorio para la clasificación interpretable de documentos con arquitecturas neurosimbólicas, y las ablaciones señalaron qué partes del grafo aportaban señal y cuáles solo ruido.</li>
+    <li><b>Pipeline de audio en GPU.</b>
+      <div class="detail"><ul class="points">
+        <li>Desarrollé un pipeline acelerado por GPU sobre <span class="num">1 TB</span> de audio de podcasts, que combina transcripción con WhisperX, identificación de hablantes con pyannote.audio y 8 clasificadores transformer, con seguimiento de experimentos en Weights &amp; Biases.</li>
+        <li>La compilación con torch.compile y la cuantización a BFloat16 en GPUs H100/A100 redujeron el tiempo de ejecución 4.5 veces.</li>
+        <li>El pipeline sustenta el análisis de metáforas conceptuales publicado como <a href="https://arxiv.org/abs/2608.06652">preprint en arXiv (2026)</a>.</li>
+        <li>El artículo que presenta el software está en fase final de preparación para la revista SoftwareX.</li>
+      </ul></div>
+    </li>
+    <li><b>Metáforas conceptuales.</b>
+      <div class="detail"><ul class="points">
+        <li>Apliqué el pipeline a más de 21 series de podcasts para extraer metáforas lingüísticas sin supervisión y agruparlas en las metáforas conceptuales que revelan el encuadre de cada emisor, tras deduplicar el contenido con un detector de similitud semántica en SentenceTransformers (50 a 100 veces más rápido en GPU).</li>
+        <li>El análisis mostró diferencias sistemáticas de encuadre entre podcasts de izquierda y de derecha; los primeros tienden a conceptualizar las noticias de los medios como un arma, mientras que los segundos describen la economía como un sistema sujeto a cambios verticales.</li>
+      </ul></div>
+    </li>
+    <li><b>Mentoría.</b>
+      <div class="detail"><ul class="points">
+        <li>Brindé mentoría a estudiantes de licenciatura y maestría del laboratorio en diseño experimental, revisión de código y redacción científica, y coordiné al equipo de anotación que produjo los conjuntos de datos de evaluación.</li>
+      </ul></div>
+    </li>
+    <li><b>Grafos AMR y GNN.</b>
+      <div class="detail"><ul class="points">
+        <li>Transformé <span class="num">11,000</span> documentos en grafos de representación abstracta de significado (AMR, Abstract Meaning Representation) y comparé redes neuronales de grafos (GNN) como GAT (Graph Attention Network), GCN (Graph Convolutional Network) y GraphSAGE contra líneas base, con ablaciones y análisis de errores.</li>
+        <li>Esa comparación fijó las líneas base del laboratorio para la clasificación interpretable de documentos con arquitecturas neurosimbólicas, y las ablaciones señalaron qué partes del grafo aportaban señal y cuáles solo ruido.</li>
+      </ul></div>
+    </li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-head"><span class="job-title">Consultor de PLN</span><span class="dates">marzo 2023 – agosto 2023</span></div>
-  <div class="org">University of Arizona, Ciudad de México, México</div>
+  <div class="job-head"><span class="what"><span class="kicker">Consultor de PLN</span><span class="venue venue-job">University of Arizona</span><span class="where">Ciudad de México, México</span></span><span class="dates">marzo 2023 – agosto 2023</span></div>
   <ul>
-    <li><b>Clasificación multietiqueta.</b> Construí pipelines ETL sobre un corpus multilingüe de 61,000 artículos de noticias y realicé el ajuste fino de modelos transformer (mBERT, BERT multilingüe) para clasificación multietiqueta, con 87% de macro F1 en noticias en español.</li>
-    <li><b>Investigación revisada por pares.</b> Fui coautor de un análisis revisado por pares (<a href="https://aclanthology.org/2023.case-1.1/">CASE, RANLP 2023</a>) sobre la transferencia de modelos entre países en entornos de bajos recursos, con el equipo de investigación de la University of Arizona. El estudio comparó algoritmos clásicos de aprendizaje de máquina con LLM y confirmó que los modelos tipo BERT ofrecían el mejor desempeño para identificar conductas de violencia del crimen organizado y de las fuerzas del Estado.</li>
+    <li><b>Clasificación multietiqueta.</b>
+      <div class="detail"><ul class="points">
+        <li>Construí pipelines ETL sobre un corpus multilingüe de <span class="num">61,000</span> artículos de noticias y realicé el ajuste fino de modelos transformer (mBERT, BERT multilingüe) para clasificación multietiqueta, con <span class="num">87%</span> de macro F1 en noticias en español.</li>
+      </ul></div>
+    </li>
+    <li><b>Investigación revisada por pares.</b>
+      <div class="detail"><ul class="points">
+        <li>Fui coautor de un análisis revisado por pares (<a href="https://aclanthology.org/2023.case-1.1/">CASE, RANLP 2023</a>) sobre la transferencia de modelos entre países en entornos de bajos recursos, con el equipo de investigación de la University of Arizona.</li>
+        <li>El estudio comparó algoritmos clásicos de aprendizaje de máquina con LLM y confirmó que los modelos tipo BERT ofrecían el mejor desempeño para identificar conductas de violencia del crimen organizado y de las fuerzas del Estado.</li>
+      </ul></div>
+    </li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-head"><span class="job-title">Desarrollador de Software (Visión Computacional)</span><span class="dates">enero 2021 – agosto 2021</span></div>
-  <div class="org">Abiogenesis Project – Fundación Cisneros, Monterrey</div>
+  <div class="job-head"><span class="what"><span class="kicker">Desarrollador de Software (Visión Computacional)</span><span class="venue venue-job">Abiogenesis Project – Fundación Cisneros</span><span class="where">Monterrey</span></span><span class="dates">enero 2021 – agosto 2021</span></div>
   <ul>
-    <li><b>Visión computacional en tiempo real.</b> Lideré el desarrollo de una aplicación de visión computacional en tiempo real que transforma pinturas físicas en experiencias interactivas, desplegada en exposiciones de galería. Curé y anoté el conjunto de datos propio con el que se entrenó el detector de objetos.</li>
+    <li><b>Visión computacional en tiempo real.</b>
+      <div class="detail"><ul class="points">
+        <li>Lideré el desarrollo de una aplicación de visión computacional en tiempo real que transforma pinturas físicas en experiencias interactivas, desplegada en exposiciones de galería.</li>
+        <li>Curé y anoté el conjunto de datos propio con el que se entrenó el detector de objetos.</li>
+      </ul></div>
+    </li>
   </ul>
 </div>
 </section>
 
 <section id="education">
 <h2>Educación</h2>
-<div class="entry"><span class="what"><b>Estudios de doctorado en Ciencias de la Computación</b> (sin obtención del grado)<br>University of Colorado Boulder · con enfoque en Aprendizaje de Máquina y PLN</span><span class="dates">ago 2023 – dic 2026</span></div>
-<div class="entry"><span class="what"><b>Maestría en Ciencias de la Computación</b>, con enfoque en Aprendizaje de Máquina y PLN · UNAM</span><span class="dates">ago 2021 – mayo 2023</span></div>
-<div class="entry"><span class="what"><b>Licenciatura en Ingeniería Física</b> · Universidad Iberoamericana</span><span class="dates">ene 2015 – dic 2019</span></div>
+<div class="entry"><span class="what"><span class="kicker">Estudios de doctorado en Ciencias de la Computación · sin obtención del grado</span><span class="venue">University of Colorado Boulder</span><span class="venue-sub">Con enfoque en Aprendizaje de Máquina y PLN</span></span><span class="dates">ago 2023 – dic 2026</span></div>
+<div class="entry"><span class="what"><span class="kicker">Maestría en Ciencias de la Computación</span><span class="venue">UNAM</span><span class="venue-sub">Con enfoque en Aprendizaje de Máquina y PLN</span></span><span class="dates">ago 2021 – mayo 2023</span></div>
+<div class="entry"><span class="what"><span class="kicker">Licenciatura en Ingeniería Física</span><span class="venue">Universidad Iberoamericana</span></span><span class="dates">ene 2015 – dic 2019</span></div>
 </section>
 
 <section id="skills" class="skills">
 <h2>Habilidades</h2>
-<p><b>Programación y Datos:</b> Python, SQL, PySpark, TypeScript (Node.js), Pandas, Polars, NumPy, Bash</p>
-<p><b>Aprendizaje de Máquina y Modelado:</b> PyTorch, scikit-learn, HuggingFace Transformers, PyTorch Geometric, SentenceTransformers, spaCy; modelos predictivos, clasificación, redes neuronales de grafos (GNN)</p>
-<p><b>LLM y Sistemas Neurosimbólicos:</b> Generación estructurada (salidas validadas contra esquemas JSON, reglas y verificadores determinísticos alrededor del LLM), RAG, embeddings, búsqueda vectorial (FAISS), agentes basados en LLM (Llama 3.3, Pydantic AI, Ollama), API de Claude, evaluación de LLM (<i>LLM-as-judge</i>, ejemplares de referencia)</p>
-<p><b>Estadística y Experimentación:</b> Diseño experimental y muestral (tamaño de muestra, estratificación, poder estadístico), validación de modelos (macro F1, ablaciones, análisis de errores), auditoría de corridas en producción (sesgo de supervivencia, segmentación por versión)</p>
-<p><b>Databricks:</b> Notebooks, clústeres, Delta Lake, Unity Catalog, Workflows, MLflow, Databricks SQL, Feature Store</p>
-<p><b>MLOps:</b> MLflow (tracking, Model Registry), Weights &amp; Biases, Docker, Terraform, GitHub Actions, Airflow, Kubeflow Pipelines, vLLM, FastAPI; inferencia por lotes, en línea y streaming; monitoreo en producción; regresión visual</p>
-<p><b>Liderazgo y Negocio:</b> Liderazgo técnico de equipos (hasta 10 personas), mentoría, propuestas técnico-económicas, comunicación con audiencias no técnicas y especialistas de dominio</p>
-<p><b>Idiomas:</b> Español (nativo), Inglés (fluido; tres años de doctorado en Estados Unidos), Francés (intermedio)</p>
+<div class="skill-row"><b>Programación y Datos</b><ul class="points"><li>Python</li><li>SQL</li><li>PySpark</li><li>TypeScript (Node.js)</li><li>Pandas</li><li>Polars</li><li>NumPy</li><li>Bash</li></ul></div>
+<div class="skill-row"><b>Aprendizaje de Máquina y Modelado</b><ul class="points"><li>PyTorch</li><li>scikit-learn</li><li>HuggingFace Transformers</li><li>PyTorch Geometric</li><li>SentenceTransformers</li><li>spaCy</li><li>Modelos predictivos</li><li>Clasificación</li><li>Redes neuronales de grafos (GNN)</li></ul></div>
+<div class="skill-row"><b>LLM y Sistemas Neurosimbólicos</b><ul class="points"><li>Generación estructurada (salidas validadas contra esquemas JSON, reglas y verificadores determinísticos alrededor del LLM)</li><li>RAG</li><li>Embeddings</li><li>Búsqueda vectorial (FAISS)</li><li>Agentes basados en LLM (Llama 3.3, Pydantic AI, Ollama)</li><li>API de Claude</li><li>Evaluación de LLM (<i>LLM-as-judge</i>, ejemplares de referencia)</li></ul></div>
+<div class="skill-row"><b>Estadística y Experimentación</b><ul class="points"><li>Diseño experimental y muestral (tamaño de muestra, estratificación, poder estadístico)</li><li>Validación de modelos (macro F1, ablaciones, análisis de errores)</li><li>Auditoría de corridas en producción (sesgo de supervivencia, segmentación por versión)</li></ul></div>
+<div class="skill-row"><b>Databricks</b><ul class="points"><li>Notebooks</li><li>Clústeres</li><li>Delta Lake</li><li>Unity Catalog</li><li>Workflows</li><li>MLflow</li><li>Databricks SQL</li><li>Feature Store</li></ul></div>
+<div class="skill-row"><b>MLOps</b><ul class="points"><li>MLflow (tracking, Model Registry)</li><li>Weights &amp; Biases</li><li>Docker</li><li>Terraform</li><li>GitHub Actions</li><li>Airflow</li><li>Kubeflow Pipelines</li><li>vLLM</li><li>FastAPI</li><li>Inferencia por lotes, en línea y streaming</li><li>Monitoreo en producción</li><li>Regresión visual</li></ul></div>
+<div class="skill-row"><b>Liderazgo y Negocio</b><ul class="points"><li>Liderazgo técnico de equipos (hasta 10 personas)</li><li>Mentoría</li><li>Propuestas técnico-económicas</li><li>Comunicación con audiencias no técnicas y especialistas de dominio</li></ul></div>
+<div class="skill-row"><b>Idiomas</b><ul class="points"><li>Español (nativo)</li><li>Inglés (fluido; tres años de doctorado en Estados Unidos)</li><li>Francés (intermedio)</li></ul></div>
 </section>
 
 <section id="publications">
