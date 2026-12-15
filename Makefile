@@ -97,5 +97,7 @@ serve: all
 	@cd build && uv run python -m http.server -b 127.0.0.1 8000
 
 # manual deploy — never run from CI. see README "Deployment".
+# --branch main always targets production; without it wrangler takes the branch from git,
+# and a detached head or feature branch silently becomes a preview deployment.
 deploy: all
-	wrangler pages deploy
+	wrangler pages deploy --branch main

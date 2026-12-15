@@ -205,8 +205,12 @@ git commit -m "Update content"
 git push origin main
 ```
 
-`make deploy` runs `wrangler pages deploy`, which reads `wrangler.toml` for the
-project name and output directory. Routine deploys need no API token — the
+`make deploy` runs `wrangler pages deploy --branch main`, which reads
+`wrangler.toml` for the project name and output directory. `--branch main` makes
+every deploy a production deploy: without it wrangler names the branch from git,
+so deploying from a worktree, a detached HEAD or a feature branch silently
+creates a preview deployment instead of updating the live site. Deploy only
+what is on main. Routine deploys need no API token — the
 `wrangler login` OAuth session on the machine already carries `pages:write`.
 
 **Do not add a GitHub Actions workflow that deploys.** A workflow may build,
