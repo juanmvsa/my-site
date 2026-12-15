@@ -20,7 +20,7 @@
                 <h1 class="title" data-translate="title">Juan Vásquez</h1>
                 <!-- Link to Open in a New Tab -->
                 <a href="files/academic_cv_march_2025.pdf" target="_blank" data-translate="cv">academic cv</a>
-                <a href="files/cv_november_2026_es.pdf" target="_blank" data-translate="resume">résumé</a>
+                <a href="files/cv_november_2026_en.pdf" data-href-es="files/cv_november_2026_es.pdf" target="_blank" data-translate="resume">résumé</a>
             </td>
             <td style="text-align: right; vertical-align: top; width: 1%; white-space: nowrap;">
                 <span data-translate="updated" style="text-transform: uppercase; font-weight: bold; display: block; margin: 0;">Updated</span>
@@ -613,6 +613,14 @@
 
     // Update document language attribute
     document.documentElement.lang = currentLanguage;
+
+    // links with a data-href-es target point there in spanish; the href written in the html is the english one.
+    document.querySelectorAll('[data-href-es]').forEach(link => {
+      if (!link.dataset.hrefEn) {
+        link.dataset.hrefEn = link.getAttribute('href');
+      }
+      link.setAttribute('href', currentLanguage === 'es' ? link.dataset.hrefEs : link.dataset.hrefEn);
+    });
 
     if (currentLanguage === 'en') {
       // Restore original HTML content for English (from HTML file)
