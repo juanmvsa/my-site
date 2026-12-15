@@ -243,6 +243,31 @@ ol.pubs b { color: var(--strong); }
   color: var(--muted);
 }
 
+/* lists, on screen: each achievement's lead-in sits on its own line as a small heading,
+   the detail beneath it, grouped by a rule instead of a dot. the pdf keeps run-in lead-ins
+   so the résumés stay at three pages. */
+@media screen {
+  .job ul { list-style: none; padding-left: 0; margin-top: 16px; }
+  .job li { padding-left: 16px; border-left: 2px solid var(--rule); margin-bottom: 18px; }
+  .job li:last-child { margin-bottom: 0; }
+  .job li > b:first-child { display: block; margin-bottom: 2px; font-size: 16px; }
+
+  /* short entries (schools, teaching, service): ruled rows, one per item. */
+  .entry { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); }
+  section > h2 + .entry, h3 + .entry { border-top: 0; padding-top: 0; }
+
+  /* résumé lists (publications, honors): the same rule instead of a dot. */
+  section > ul { list-style: none; padding-left: 0; }
+  section > ul li { padding-left: 16px; border-left: 2px solid var(--rule); margin-bottom: 18px; }
+  .pub-sep { display: none; }
+}
+
+/* academic publications: title, then authors, then venue and year, each on its own line. */
+a.pub-title, .pub-authors, .pub-venue { display: block; }
+.pub-title { color: var(--strong); font-weight: 500; line-height: 1.45; }
+.pub-authors { margin-top: 4px; color: var(--ink); font-size: 15.5px; }
+.pub-venue { color: var(--faint); font-size: 15px; }
+
 /* phones: one column; section titles sit above their entries and dates drop under each title. */
 @media screen and (max-width: 760px) {
   body { font-size: 16.5px; }
@@ -320,10 +345,14 @@ ol.pubs b { color: var(--strong); }
   .entry .where { font-size: 9pt; }
   .job ul { margin-top: 3pt; }
   .job li, section > ul li { margin-bottom: 3pt; }
-  ol.pubs li { margin-bottom: 5pt; }
+  ol.pubs li { margin-bottom: 3.5pt; }
   ol.pubs li::before { font-size: 8.4pt; line-height: 1.75; }
+  .pub-authors { margin-top: 1pt; font-size: 9pt; }
+  .pub-authors, .pub-venue { display: inline; }
+  .cv-resume a.pub-title { display: inline; }
+  .pub-venue { font-size: 9pt; }
   .skills p { margin-bottom: 5pt; }
-  .skills b { font-size: 9.6pt; }
+  .skills b { display: inline; font-size: inherit; }
 
   /* keep an entry's title and place on the same page as what follows them. */
   h2, h3, .job-head, .org { break-after: avoid-page; }
