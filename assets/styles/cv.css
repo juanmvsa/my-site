@@ -271,7 +271,6 @@ ol.pubs b { color: var(--strong); }
   /* résumé lists (publications, honors): the same small dot. */
   section > ul { list-style: none; padding-left: 0; }
   section > ul li { position: relative; padding-left: 18px; margin-bottom: 18px; }
-  .pub-sep { display: none; }
 }
 
 /* academic publications: title, then authors, then venue and year, each on its own line. */
@@ -370,6 +369,15 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .venue.venue-job { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
   .venue-sub { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--ink); }
   .what .where { display: block; margin-top: 3px; font-size: 14.5px; color: var(--muted); }
+  /* jobs and degrees: the place follows the institution on the same line. */
+  .venue.venue-job { display: inline; }
+  .venue-job + .where { display: inline; margin-top: 0; white-space: nowrap; line-height: 1.3; }
+  .venue-job + .where::before { content: " · "; }
+  /* talks, schools and courses: the place follows the event or institution line. */
+  .entry .what { line-height: 1.45; }
+  .entry .venue-sub:has(+ .where), .entry .venue:has(+ .where) { display: inline; }
+  .entry .venue-sub + .where, .entry .venue + .where { display: inline; margin-top: 0; white-space: nowrap; }
+  .entry .venue-sub + .where::before, .entry .venue + .where::before { content: " · "; }
 
   /* key figures are lifted out of the sentence. */
   .num { color: var(--strong); font-weight: 550; font-variant-numeric: tabular-nums; }
@@ -379,6 +387,10 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .job li .detail ul.points li { display: block; position: relative; padding: 0 0 0 16px; border: 0; margin: 0 0 6px; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
   .job li .detail ul.points li:last-child { margin-bottom: 0; }
   .job li .detail ul.points li::before { content: ""; display: block; position: absolute; left: 2px; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); opacity: 0.8; }
+
+  /* plain lists (the résumés' honors) use the same small dot and text level as points. */
+  section > ul li { padding-left: 16px; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+  section > ul li::before { top: 0.72em; width: 4px; height: 4px; opacity: 0.8; }
 
   /* publications follow the same levels: bright title, regular authors, dim venue. */
   ol.pubs a.pub-title { font-size: 17px; font-weight: 550; color: var(--strong); }
@@ -412,6 +424,15 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
 @media screen and (min-width: 761px) {
   .cv-head { grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 24px 48px; align-items: center; }
   .reach { padding-left: 20px; border-left: 1px solid var(--rule); }
+
+  /* jobs and degrees: dates on the label's line, the place under them on the institution's line. */
+  .job-head .what { display: contents; }
+  .job-head .kicker { grid-column: 1; grid-row: 1; }
+  .job-head .venue { grid-column: 1; grid-row: 2; display: block; }
+  .job-head .venue-sub { grid-column: 1; grid-row: 3; }
+  .job-head .dates { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .job-head .what .where { grid-column: 2; grid-row: 2; display: block; margin: 0; text-align: right; white-space: nowrap; }
+  .job-head .what .where::before { content: none; }
 
   /* achievements as rows: topic on the left, points on the right. */
   .job ul { display: grid; margin-top: 18px; }
@@ -547,12 +568,27 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   /* résumés hold to three pages: a slightly smaller type, a narrower title column,
      and skill labels run into their lines instead of sitting above them. */
   .cv-resume { page: resume; font-size: 9pt; line-height: 1.4; }
-  .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 8pt 0 4pt; }
-  .cv-resume .job + .job { margin-top: 4pt; padding-top: 4pt; }
+  .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0 3pt; }
+  .cv-resume .job + .job { margin-top: 3pt; padding-top: 3pt; }
   .cv-resume .note, .cv-resume .entry .where { font-size: 9pt; }
-  .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 2pt; }
+  .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 1.5pt; }
   .cv-resume .skills p { margin-bottom: 3pt; }
   .cv-resume .skills b { display: inline; font-size: inherit; }
+  /* the résumés' education and publications follow the academic layout, set tighter. */
+  .cv-resume #education .job + .job { margin-top: 3pt; padding-top: 3pt; }
+  .cv-resume dl.facts { margin-top: 0; }
+  .cv-resume ol.pubs { padding-left: 1.9em; }
+  /* a long achievement may continue on the next page, two lines at least on each side. */
+  .cv-resume .job li { break-inside: auto; orphans: 2; widows: 2; }
+  .cv-resume ol.pubs li { margin-bottom: 2pt; }
+  .cv-resume .skills .skill-row { margin-bottom: 2pt; }
+  /* résumé honors: the role label runs in before the venue, one line per item. */
+  .cv-resume #honors .kicker { display: inline; }
+  .cv-resume #honors .kicker::after { content: " · "; }
+  .cv-resume #honors .entry { padding: 0.5pt 0; }
+  .cv-resume #honors h3 { display: none; }
+  /* the spanish résumé runs longer: a hair less leading keeps it at three pages. */
+  html[lang="es"] .cv-resume { line-height: 1.36; }
 }
 
 @page resume { margin: 0.45in 0.5in 0.5in; }
