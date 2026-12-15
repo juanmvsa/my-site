@@ -2,3 +2,5 @@ docs/superpowers/
 build/
 .wrangler/
 .dev.vars
+.DS_Store
+.claude/
