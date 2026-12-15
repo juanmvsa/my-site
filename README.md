@@ -12,7 +12,9 @@ This repository uses a content-first organization that separates editable source
 my_site/
 ├── content/              # Primary workspace - edit these files
 │   ├── index.html        # Main website content (HTML source)
-│   └── translations.js   # i18n translations (EN/ES)
+│   ├── translations.js   # i18n translations (EN/ES)
+│   ├── _redirects        # 301s from old dated CV PDF URLs to the current PDFs
+│   └── cv/               # CV pages: index.html (/cv/), es/ (/cv/es/), academic/ (/cv/academic/)
 │
 ├── assets/              # Web infrastructure (rarely edited)
 │   ├── styles/
@@ -26,11 +28,7 @@ my_site/
 │   └── template.html    # Pandoc template (not currently used)
 │
 ├── files/               # Static files (PDFs, certificates)
-│   ├── academic_cv_march_2025.pdf
-│   ├── cv_march_2025.pdf
-│   ├── resume_en_friday_10_april_2026.pdf
-│   ├── resume_es_friday_10_april_2026.pdf
-│   ├── resume_sept_2025.pdf
+│   ├── cv/              # CV PDFs, printed by `make` from content/cv/ — do not edit by hand
 │   └── certificates/
 │
 ├── build/               # Generated output (excluded from git)
@@ -133,11 +131,35 @@ window.translations = {
 
 To modify English content, edit the HTML directly in `content/index.html`.
 
-### Update PDFs/CVs
+### Update the CVs
 
-1. Add new PDFs to the `files/` directory
-2. Update links in `content/index.html` as needed
-3. Build and deploy
+The résumé (English and Spanish) and the academic CV are web pages, and each
+page is also the source of its PDF:
+
+| Page | Source | PDF |
+| ---- | ------ | --- |
+| `/cv/` | `content/cv/index.html` | `files/cv/juan_vasquez_resume_en.pdf` |
+| `/cv/es/` | `content/cv/es/index.html` | `files/cv/juan_vasquez_resume_es.pdf` |
+| `/cv/academic/` | `content/cv/academic/index.html` | `files/cv/juan_vasquez_academic_cv.pdf` |
+
+1. Edit the page in `content/cv/`. Keep the English and Spanish résumés saying
+   the same thing, and the academic CV's shared facts (jobs, dates, degrees) in
+   step with the résumé.
+2. Run `make`. It re-prints any PDF whose page or `assets/styles/cv.css` changed,
+   using headless Brave (override with `make CHROME=/path/to/chromium`). Check the
+   page count did not grow: `pdfinfo files/cv/*.pdf | grep Pages` (3, 3 and 5).
+3. Update the "Last updated" date in the page footer (and, for the academic CV,
+   in its `@page` footer), then `make deploy` and commit the page and its PDF.
+
+`assets/styles/cv.css` has two halves: screen rules for the web page and print
+rules that set the PDF's letter-size layout. A change meant for one should not
+touch the other. The fonts (Source Serif 4, subset to Latin) are served from
+`/styles/fonts/` so the pages make no third-party requests and print the same
+offline. Old dated PDF URLs that were shared before the CVs became pages are
+301-redirected to the current PDFs by `content/_redirects`.
+
+Other PDFs (certificates) go in `files/` as before, linked from
+`content/index.html`.
 
 ## Build Process
 
@@ -329,8 +351,8 @@ reaches the site:
 - A **WAF custom rule** named "personal site: block paths the site does not
   serve" (added 28 Nov 2026) answers **403 at the edge** for any path on
   `juan-vasquez.com` that is not `/`, `/index.html`, `/404.html`, `/robots.txt`,
-  `/sitemap.xml`, `/favicon.ico`, `/geo`, `/api/visits`, `/admin`, or under
-  `/admin/`, `/styles/`, `/scripts/`, `/images/`, `/files/` or `/cdn-cgi/`. In
+  `/sitemap.xml`, `/favicon.ico`, `/geo`, `/api/visits`, `/admin`, `/cv`, or under
+  `/admin/`, `/cv/`, `/styles/`, `/scripts/`, `/images/`, `/files/` or `/cdn-cgi/`. In
   the week before it was added the apex took about 6,200 probe 404s against
   about 1,400 successful responses. **A new top-level path — a new page, folder
   or Pages Function route — returns 403 on the live domain until it is added to
