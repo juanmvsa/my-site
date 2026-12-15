@@ -12,6 +12,16 @@ document.querySelectorAll("[data-set-language]").forEach((link) => {
 });
 
 const menu = document.querySelector(".cv-toc");
+
+// pinned heads sit right under the sticky menu; its height depends on fonts and zoom, so measure it.
+if (menu) {
+  const setPinTop = () => {
+    document.documentElement.style.setProperty("--pin-top", `${menu.getBoundingClientRect().height}px`);
+  };
+  setPinTop();
+  window.addEventListener("resize", setPinTop);
+  if (document.fonts) document.fonts.ready.then(setPinTop);
+}
 const items = menu
   ? [...menu.querySelectorAll("a[href^='#']")]
       .map((link) => ({ id: link.getAttribute("href").slice(1), link }))

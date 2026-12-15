@@ -443,6 +443,36 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
 
 @page { size: letter; margin: 0.55in 0.6in 0.6in; }
 
+/* anchors while scrolling: a job's head and a group label stay pinned under the section menu
+   until the text they introduce has scrolled past. sticky is bounded by the parent, so a job's
+   head leaves with its .job and a group label is covered by the next one or leaves with its section.
+   --pin-top is the menu's measured height, set by cv.js; 58px is its height at the default size. */
+@media screen {
+  .job-head, section > h3 {
+    position: sticky;
+    top: var(--pin-top, 58px);
+    z-index: 5;
+    background: var(--bg);
+  }
+  .job-head { padding-block: 12px 10px; margin-top: -12px; }
+  section > h3 { padding-block: 10px; margin-block: 22px 4px; }
+  section > h3:first-of-type { margin-top: -10px; }
+  /* a short fade below the pinned head, so lines slide under it instead of being cut off. it sits
+     in the gap above the first line, so it is invisible until the head is pinned. */
+  .job-head::after, section > h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+    background: linear-gradient(var(--bg), transparent);
+    pointer-events: none;
+  }
+  /* the margin title lines up with the pinned head beside it. */
+  section > h2 { top: calc(var(--pin-top, 58px) + 12px); }
+}
+
 @media print {
   :root {
     color-scheme: light;
