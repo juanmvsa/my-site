@@ -31,9 +31,11 @@
 :root {
   color-scheme: dark;
   --bg: #0d0d0e;
-  --ink: #eeeeee;
+  /* four text levels: titles, body, places, dates and labels. */
   --strong: #ffffff;
-  --muted: #b8b8b8;
+  --ink: #d4d4d4;
+  --muted: #a8a8a8;
+  --faint: #8a8a8a;
   --rule: #2d2d30;
   --link-line: #555555;
   --sans: "Geist", system-ui, sans-serif;
@@ -100,18 +102,19 @@ p { margin: 0; }
 
 h1 {
   margin: 0;
+  color: var(--strong);
   font-size: clamp(40px, 5.5vw, 60px);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
 
-.role { margin-top: 8px; font-size: 19px; font-weight: 500; line-height: 1.45; }
+.role { margin-top: 8px; font-size: 19px; font-weight: 500; line-height: 1.45; color: var(--strong); }
 .interests { margin-top: 10px; max-width: 38rem; color: var(--muted); }
 
 .reach { margin: 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.6; }
 .reach div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 8px; }
-.reach dt { font: 13px/1.9 var(--mono); color: var(--muted); }
+.reach dt { font: 13px/1.9 var(--mono); color: var(--faint); }
 .reach dd { margin: 0; overflow-wrap: anywhere; }
 
 /* section menu: stays in reach while scrolling, scrolls sideways when it does not fit. */
@@ -143,7 +146,7 @@ section {
   display: grid;
   grid-template-columns: 10rem minmax(0, 44rem);
   column-gap: 40px;
-  padding: 36px 0 24px;
+  padding: 48px 0 40px;
   border-bottom: 1px solid var(--rule);
 }
 section > * { grid-column: 2; }
@@ -153,19 +156,29 @@ section > h2 {
   align-self: start;
   position: sticky;
   top: 64px;
-  margin: 2px 0 0;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--strong);
 }
 
-h3 { margin: 22px 0 10px; font-size: 15px; font-weight: 600; color: var(--muted); }
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 14px;
+  font: 500 13px var(--mono);
+  color: var(--faint);
+}
+h3::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
 section > h3:first-of-type { margin-top: 0; }
 
 /* entries: title on the left, dates always at the right edge. */
-.job, .entry { margin-bottom: 18px; }
-.job + .job { margin-top: 34px; }
+.job, .entry { margin-bottom: 20px; }
+/* a hairline between roles, so each employer reads as one block. */
+.job + .job { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--rule); }
 
 .job-head, .entry {
   display: grid;
@@ -180,23 +193,23 @@ section > h3:first-of-type { margin-top: 0; }
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--faint);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.job-title { font-size: 18.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
-.org { margin-top: 2px; color: var(--muted); }
+.job-title { font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; color: var(--strong); }
+.org { margin-top: 2px; font-weight: 500; color: var(--muted); }
 .note { margin-top: 6px; font-size: 16.5px; }
 
-.entry b { font-weight: 600; }
+.entry b { font-weight: 600; color: var(--strong); }
 .entry .where { font-size: 15.5px; color: var(--muted); }
 
 /* bulleted lists: an entry's highlights, and the résumés' publications and honors. */
-.job ul, section > ul { margin: 10px 0 0; padding-left: 1.15em; }
+.job ul, section > ul { margin: 14px 0 0; padding-left: 1.15em; }
 section > ul { margin-top: 0; }
 .job li, section > ul li { margin-bottom: 12px; }
-.job li::marker, section > ul li::marker { color: var(--muted); }
+.job li::marker, section > ul li::marker { color: var(--faint); }
 li b { font-weight: 600; color: var(--strong); }
 
 /* publications: bracketed numbers hang to the left, his name in bold. */
@@ -209,9 +222,13 @@ ol.pubs li::before {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.9;
-  color: var(--muted);
+  color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
+/* in a citation the title leads, his name next, the rest recedes. */
+ol.pubs li { color: var(--muted); }
+ol.pubs a { color: var(--strong); font-weight: 500; }
+ol.pubs b { color: var(--strong); }
 
 .skills p { margin-bottom: 16px; }
 .skills b { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 600; color: var(--strong); }
@@ -230,12 +247,12 @@ ol.pubs li::before {
 @media screen and (max-width: 760px) {
   body { font-size: 16.5px; }
   .cv-head { grid-template-columns: minmax(0, 1fr); }
-  section { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+  section { grid-template-columns: minmax(0, 1fr); padding: 40px 0 32px; }
   section > *, section > h2 { grid-column: 1; grid-row: auto; }
-  section > h2 { position: static; margin-bottom: 12px; font-size: 22px; }
+  section > h2 { position: static; margin-bottom: 20px; font-size: 24px; }
   .job-head, .entry { grid-template-columns: minmax(0, 1fr); }
   .job-head .dates, .entry .dates { grid-column: 1; grid-row: auto; text-align: left; }
-  .job + .job { margin-top: 28px; }
+  .job + .job { margin-top: 28px; padding-top: 28px; }
   ol.pubs { padding-left: 2.4em; }
   ol.pubs li::before { right: calc(100% + 0.5em); }
 }
@@ -267,9 +284,10 @@ ol.pubs li::before {
   :root {
     color-scheme: light;
     --bg: #fff;
-    --ink: #000;
     --strong: #000;
+    --ink: #1a1a1a;
     --muted: #444;
+    --faint: #5e5e5e;
     --rule: #ccc;
     --link-line: #999;
   }
@@ -291,11 +309,11 @@ ol.pubs li::before {
   section { grid-template-columns: 1in minmax(0, 1fr); column-gap: 16pt; padding: 10pt 0 5pt; }
   /* the title takes only the first row: spanning every row, its break-after: avoid
      would keep the whole section on one page and push it past any page it does not fit. */
-  section > h2 { position: static; grid-row: 1; font-size: 10.5pt; }
-  h3 { margin: 6pt 0 4pt; font-size: 9pt; }
+  section > h2 { position: static; grid-row: 1; font-size: 12pt; }
+  h3 { margin: 7pt 0 4pt; font-size: 7.8pt; }
 
   .job, .entry { margin-bottom: 5pt; }
-  .job + .job { margin-top: 9pt; }
+  .job + .job { margin-top: 7pt; padding-top: 7pt; }
   .job-title { font-size: 10.6pt; }
   .dates { font-size: 8.2pt; }
   .note { font-size: 9.4pt; }
@@ -315,7 +333,7 @@ ol.pubs li::before {
      and skill labels run into their lines instead of sitting above them. */
   .cv-resume { page: resume; font-size: 9pt; line-height: 1.4; }
   .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 8pt 0 4pt; }
-  .cv-resume .job + .job { margin-top: 7pt; }
+  .cv-resume .job + .job { margin-top: 4pt; padding-top: 4pt; }
   .cv-resume .note, .cv-resume .entry .where { font-size: 9pt; }
   .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 2pt; }
   .cv-resume .skills p { margin-bottom: 3pt; }
