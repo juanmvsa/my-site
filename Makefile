@@ -71,7 +71,7 @@ files/cv/juan_vasquez_resume_en.pdf: build/cv/index.html $(CV_STYLE) | build/sty
 files/cv/juan_vasquez_resume_es.pdf: build/cv/es/index.html $(CV_STYLE) | build/styles build/scripts
 	$(print_pdf)
 
-files/cv/juan_vasquez_academic_cv.pdf: build/cv/academic/index.html $(CV_STYLE) assets/styles/cv-academic.css | build/styles build/scripts
+files/cv/juan_vasquez_academic_cv.pdf: build/cv/academic/index.html $(CV_STYLE) | build/styles build/scripts
 	$(print_pdf)
 
 build/scripts: assets/scripts/*.js content/translations.js

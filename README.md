@@ -147,15 +147,18 @@ page is also the source of its PDF:
    step with the résumé.
 2. Run `make`. It re-prints any PDF whose page or `assets/styles/cv.css` changed,
    using headless Brave (override with `make CHROME=/path/to/chromium`). Check the
-   page count did not grow: `pdfinfo files/cv/*.pdf | grep Pages` (3, 3 and 5).
+   page count did not grow: `pdfinfo files/cv/*.pdf | grep Pages` (6, 3 and 3,
+   academic first).
 3. Update the "Last updated" date in the page footer (and, for the academic CV,
    in its `@page` footer), then `make deploy` and commit the page and its PDF.
 
-`assets/styles/cv.css` has two halves: screen rules for the web page and print
-rules that set the PDF's letter-size layout. A change meant for one should not
-touch the other. The fonts (Source Serif 4, subset to Latin) are served from
-`/styles/fonts/` so the pages make no third-party requests and print the same
-offline. Old dated PDF URLs that were shared before the CVs became pages are
+All three pages share `assets/styles/cv.css`: black and white, dark on screen
+and black on white in print. It has two halves: screen rules for the web page and
+print rules that set the PDF's letter-size layout. A change meant for one should
+not touch the other. In print, `.cv-resume` rules (and the `resume` named page)
+tighten the résumés so they stay at 3 pages. The fonts (Geist and Geist Mono, with
+their license) are served from `/styles/fonts/` so the pages make no third-party
+requests and print the same offline. Old dated PDF URLs that were shared before the CVs became pages are
 301-redirected to the current PDFs by `content/_redirects`.
 
 Other PDFs (certificates) go in `files/` as before, linked from
