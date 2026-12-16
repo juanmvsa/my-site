@@ -8,6 +8,7 @@ window.translations = {
         cv: "cv académico",
         resume: "résumé",
         updated: "Actualizado",
+        updatedDate: "16.DIC.2026",
 
         // Navigation
         contents: "Contenidos",
