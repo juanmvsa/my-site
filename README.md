@@ -10,37 +10,35 @@ This repository uses a content-first organization that separates editable source
 
 ```
 my_site/
-├── content/              # Primary workspace - edit these files
-│   ├── index.html        # Main website content (HTML source)
-│   ├── translations.js   # i18n translations (EN/ES)
-│   ├── _redirects        # 301s from old dated CV PDF URLs to the current PDFs
-│   └── cv/               # CV pages: index.html (/cv/), es/ (/cv/es/), academic/ (/cv/academic/)
+├── data/                # every word on the generated pages — edit these
+│   ├── cv.yaml          # facts: jobs, education, publications, teaching, talks, skills, and both cvs' layout
+│   ├── home.yaml        # the homepage's own prose: intro, contact, researchers, software
+│   └── site.yaml        # contact details, paths, labels, link previews, the privacy note
+├── templates/           # jinja templates: home.html, cv.html, social.html (link-preview tags)
+├── scripts/
+│   └── build_pages.py   # renders data/ through templates/ into build/
 │
-├── assets/              # Web infrastructure (rarely edited)
-│   ├── styles/
-│   │   ├── reset.css    # CSS reset
-│   │   └── index.css    # Main styles
-│   ├── scripts/
-│   │   ├── index.js     # Main JavaScript
-│   │   └── i18n.js      # Internationalization logic
-│   ├── images/
-│   │   └── castle.jpg   # Image assets
-│   └── template.html    # Pandoc template (not currently used)
+├── content/             # hand-written files copied as they are
+│   ├── 404.html
+│   ├── robots.txt
+│   ├── _redirects       # 301s from old dated CV PDF URLs to the current PDFs
+│   └── admin/           # the analytics dashboard
 │
-├── files/               # Static files (PDFs, certificates)
-│   ├── cv/              # CV PDFs, printed by `make` from content/cv/ — do not edit by hand
+├── assets/
+│   ├── styles/          # reset.css, index.css (homepage), cv.css (cvs), fonts/
+│   ├── scripts/         # analytics.js, cv.js, admin.js
+│   └── images/          # og.png, the 1200×630 link-preview image
+│
+├── files/               # static files (PDFs, certificates)
+│   ├── cv/              # CV PDFs, printed by `make` from the cv pages — do not edit by hand
 │   └── certificates/
 │
-├── build/               # Generated output (excluded from git)
-│   ├── index.html       # Built website
-│   ├── styles/          # Copied CSS
-│   ├── scripts/         # Copied JS
-│   ├── images/          # Copied images
-│   └── files/           # Copied PDFs
-│
-├── Makefile             # Build configuration
-├── wrangler.toml        # Cloudflare Pages project + output dir
-└── flake.nix           # Nix development environment
+├── build/               # generated output (excluded from git)
+├── functions/           # pages functions: visit analytics, /geo, admin
+├── Makefile             # build configuration
+├── pyproject.toml       # python dependencies of the generator (run through uv)
+├── wrangler.toml        # cloudflare pages project + output dir
+└── flake.nix            # nix development environment
 ```
 
 ## Quick Start
@@ -55,7 +53,8 @@ my_site/
 
 - **Or manually install**:
   - Make (usually pre-installed on Unix systems)
-  - Basic shell utilities (sed, cp)
+  - [uv](https://docs.astral.sh/uv/), which runs the page generator and installs its Python dependencies on first use
+  - A Chromium browser to print the CV PDFs (Brave by default; `make CHROME=/path/to/chrome`)
 
 ### Local Development
 
@@ -91,68 +90,49 @@ my_site/
 
 ## Editing Content
 
-### Update Website Content
+Every page except `404.html` and the admin dashboard is generated: `scripts/build_pages.py`
+renders `data/*.yaml` through `templates/` into six pages, each in English and Spanish:
 
-The main website content is in `content/index.html`. This is the source file that gets copied to `build/` during the build process.
+| Page | Template | PDF |
+| ---- | -------- | --- |
+| `/`, `/es/` | `templates/home.html` | |
+| `/cv/`, `/cv/es/` | `templates/cv.html` | `files/cv/juan_vasquez_resume_en.pdf`, `…_es.pdf` |
+| `/cv/academic/`, `/cv/academic/es/` | `templates/cv.html` | `files/cv/juan_vasquez_academic_cv.pdf`, `…_es.pdf` |
 
-1. **Edit the HTML**
-   ```bash
-   # Edit content directly
-   vim content/index.html
-   # Or use your preferred editor
-   ```
+Text in the data files is either one string, used in both languages, or an `{en, es}` pair.
+Values may contain HTML (links, `<i>`, `<b>`).
 
-2. **Preview changes**
-   ```bash
-   make clean && make
-   open build/index.html
-   ```
+### Where things live
 
-3. **Important**: Use root-relative paths in the HTML (e.g., `reset.css`, not `styles/reset.css`). The build process automatically updates these paths for the generated site.
+- **A fact appears once.** A job, degree, publication, course, talk or skill row is one entry in
+  `data/cv.yaml`, and every page that shows it reads that entry: the PhD dates, for instance, feed
+  the academic CV's education and employment, the résumé's experience and its education (whose
+  month names the generator shortens). The homepage's publications, teaching table and
+  "other work" come from the same entries.
+- **When the résumé words something differently,** the entry carries a `resume:` block with just
+  the fields that differ (for example the PhD job's title and place).
+- **Each CV's layout** is `documents.resume` / `documents.academic` in `data/cv.yaml`: the head,
+  the section menu, and the sections with the entries they list, in order.
+- **The homepage's "other work"** is the list `other_work` in `data/home.yaml`, newest first;
+  conferences attended, which only the homepage lists, are the `home.*` entries in `data/cv.yaml`.
+- **Contact details** (email, phone) are in `data/site.yaml`; the CVs reference them as `@email`
+  and `@phone`.
 
-### Update Translations
+### Dates
 
-The site supports English and Spanish:
-- **English content** is in `content/index.html` (source of truth)
-- **Spanish translations** are in `content/translations.js`
+Nothing is dated by hand. The homepage's "Updated", the date beside each CV link and each CV's
+"Last updated" (on the page and in the academic PDF's footer) are the date of the last commit that
+changed the page's inputs, or today while those inputs have uncommitted changes.
 
-To modify Spanish translations, edit `content/translations.js`:
+### After editing
 
-```javascript
-window.translations = {
-  es: {
-    title: "Juan Vásquez",
-    intro: "intro",
-    introText: "soy Juan Vásquez, estudiante de doctorado...",
-    // ... more translations
-  }
-};
-```
+1. Run `make` (or `make serve`). It regenerates the pages, rewrites only those whose HTML
+   changed, and reprints a PDF only when its page or `assets/styles/cv.css` changed, using headless
+   Brave. Check the page count did not grow:
+   `pdfinfo files/cv/*.pdf | grep Pages` (academic 7 in both languages, résumés 3 each).
+2. Commit the data and the reprinted PDFs, then `make deploy`.
 
-To modify English content, edit the HTML directly in `content/index.html`.
-
-### Update the CVs
-
-The résumé and the academic CV, each in English and Spanish, are web pages, and each
-page is also the source of its PDF:
-
-| Page | Source | PDF |
-| ---- | ------ | --- |
-| `/cv/` | `content/cv/index.html` | `files/cv/juan_vasquez_resume_en.pdf` |
-| `/cv/es/` | `content/cv/es/index.html` | `files/cv/juan_vasquez_resume_es.pdf` |
-| `/cv/academic/` | `content/cv/academic/index.html` | `files/cv/juan_vasquez_academic_cv.pdf` |
-| `/cv/academic/es/` | `content/cv/academic/es/index.html` | `files/cv/juan_vasquez_academic_cv_es.pdf` |
-
-1. Edit the page in `content/cv/`. Keep each English page and its Spanish
-   counterpart saying the same thing, and the academic CV's shared facts (jobs, dates, degrees) in
-   step with the résumé.
-2. Run `make`. It re-prints any PDF whose page or `assets/styles/cv.css` changed,
-   using headless Brave (override with `make CHROME=/path/to/chromium`). Check the
-   page count did not grow: `pdfinfo files/cv/*.pdf | grep Pages` (academic 6, Spanish academic 7, résumés 3 each).
-3. Update the "Last updated" date in the page footer (and, for the academic CV,
-   in its `@page` footer), then `make deploy` and commit the page and its PDF.
-
-All three pages share `assets/styles/cv.css`: black and white, dark on screen
+All four CV pages share `assets/styles/cv.css`: black and white, dark on screen
 and black on white in print. It has two halves: screen rules for the web page and
 print rules that set the PDF's letter-size layout. A change meant for one should
 not touch the other. In print, `.cv-resume` rules (and the `resume` named page)
@@ -161,25 +141,25 @@ their license) are served from `/styles/fonts/` so the pages make no third-party
 requests and print the same offline. Old dated PDF URLs that were shared before the CVs became pages are
 301-redirected to the current PDFs by `content/_redirects`.
 
-Other PDFs (certificates) go in `files/` as before, linked from
-`content/index.html`.
+### Languages
+
+English and Spanish are separate pages, linked to each other with `hreflang`, so search engines
+and link previews see both. Old links with `?lang=es` (or `?lang=en`) are sent to the right page
+by a short script in the homepage's `<head>`, which also sends a visitor arriving from elsewhere
+to the Spanish homepage if they chose Spanish before. The EN/ES links remember the choice.
 
 ## Build Process
 
-The Makefile orchestrates the build:
+`make` (the `all` target):
 
-1. **Transforms `content/index.html`**: Updates asset paths from root-relative to build-relative
-   - `reset.css` → `styles/reset.css`
-   - `translations.js` → `scripts/translations.js`
-   - etc.
+1. **Generates the pages** (`build/.pages`): `uv run python scripts/build_pages.py`. It reruns
+   when the data, templates or generator change, or after a commit (the git index changes),
+   because the pages' dates come from git.
+2. **Prints the CV PDFs** whose pages changed, into `files/cv/`.
+3. **Copies** `content/404.html`, `robots.txt`, `_redirects` and the admin pages, the CSS, scripts,
+   images and `files/` into `build/`.
 
-2. **Copies all assets**:
-   - CSS files → `build/styles/`
-   - JavaScript files → `build/scripts/`
-   - Images → `build/images/`
-   - PDFs → `build/files/`
-
-3. **Result**: Self-contained website in `build/` ready for deployment
+The result is a self-contained site in `build/`.
 
 ## Deployment
 
@@ -190,7 +170,7 @@ site stale.
 
 ```bash
 # make your changes
-vim content/index.html
+vim data/cv.yaml
 
 # build and check locally
 make clean && make
@@ -200,7 +180,7 @@ make serve            # http://127.0.0.1:8000
 make deploy
 
 # then commit — the repo is the source of truth, not the trigger
-git add content/index.html
+git add data/ files/cv/
 git commit -m "Update content"
 git push origin main
 ```
@@ -220,7 +200,7 @@ the local machine rather than in repository secrets.
 ### Analytics
 
 Visit analytics are first-party: no third-party service is involved.
-`assets/scripts/analytics.js` (loaded on `index.html` and `404.html`) sends
+`assets/scripts/analytics.js` (loaded on every page except the admin dashboard) sends
 each page view, its exit (visible time, max scroll depth, load time) and three
 events — `file_downloaded`, `outbound_link_clicked`, `language_toggled` — to
 `functions/api/visits.js`, which stores them in the D1 database
@@ -241,6 +221,8 @@ events — `file_downloaded`, `outbound_link_clicked`, `language_toggled` — to
 - **Limits:** views and events are deleted after 395 days, by the first view of
   each UTC day. The collector requires a same-site `Origin`, and caps each daily
   visitor at 500 views and each view at 50 events.
+- **Visitors are told.** A short privacy note in every page's footer (`ui.privacy` in
+  `data/site.yaml`) says what is kept; change it whenever this section changes.
 - **Not counted:** bots (flagged by user agent and stored with `is_bot = 1`),
   visitors with Do Not Track or Global Privacy Control, local `make serve`
   sessions (unless the URL has `?track-local`), and any browser that opened
@@ -283,16 +265,15 @@ wrangler pages deployment list --project-name=my-site
 
 ### Making Content Changes
 
-1. **Edit**: Modify `content/index.html`
-2. **Test**: `make clean && make && open build/index.html`
-3. **Deploy**: `make deploy`
-4. **Commit**: `git add content/index.html && git commit -m "description"`
+1. **Edit**: `data/cv.yaml`, `data/home.yaml` or `data/site.yaml`
+2. **Test**: `make serve`, then open http://127.0.0.1:8000
+3. **Commit and deploy**: commit the data and any reprinted PDFs, then `make deploy`
 
 ### Updating Styles or Scripts
 
-1. Edit files in `assets/styles/` or `assets/scripts/`
-2. Test build: `make clean && make`
-3. `make deploy`, then commit
+1. Edit files in `assets/styles/`, `assets/scripts/` or `templates/`
+2. Test build: `make serve`
+3. Commit, then `make deploy`
 
 ### Troubleshooting
 
@@ -309,9 +290,9 @@ make clean && make
 - Pushing does not deploy. Run `make deploy` — see [Deployment](#deployment).
 - Confirm the upload landed: `wrangler pages deployment list --project-name=my-site`
 
-**Assets not loading:**
-- Ensure paths in `content/index.html` are root-relative (e.g., `reset.css` not `styles/reset.css`)
-- The build process transforms these automatically
+**A page did not change after editing the data:**
+- `make` reruns the generator only when `data/`, `templates/` or the generator are newer than
+  `build/.pages`; `rm build/.pages && make` forces it.
 
 ## Domain and TLS
 
@@ -339,7 +320,7 @@ and both must stay in place:
   proxied" when saving this rule; that warning is wrong, and choosing "create a
   new proxied DNS record" would add a second `www` record that collides with
   the existing one.
-- A `<link rel="canonical">` in `content/index.html` pointing at the apex.
+- A `<link rel="canonical">` in every generated page (`templates/`) pointing at the apex.
   Cloudflare Pages `_redirects` **cannot** do this job — it matches on path
   only, never on hostname, so a `www`-to-apex rule written there silently does
   nothing while breaking any path it happens to match.
@@ -358,8 +339,8 @@ reaches the site:
 - A **WAF custom rule** named "personal site: block paths the site does not
   serve" (added 28 Nov 2026) answers **403 at the edge** for any path on
   `juan-vasquez.com` that is not `/`, `/index.html`, `/404.html`, `/robots.txt`,
-  `/sitemap.xml`, `/favicon.ico`, `/geo`, `/api/visits`, `/admin`, `/cv`, or under
-  `/admin/`, `/cv/`, `/styles/`, `/scripts/`, `/images/`, `/files/` or `/cdn-cgi/`. In
+  `/sitemap.xml`, `/favicon.ico`, `/geo`, `/api/visits`, `/admin`, `/cv`, `/es`, or under
+  `/admin/`, `/cv/`, `/es/`, `/styles/`, `/scripts/`, `/images/`, `/files/` or `/cdn-cgi/`. In
   the week before it was added the apex took about 6,200 probe 404s against
   about 1,400 successful responses. **A new top-level path — a new page, folder
   or Pages Function route — returns 403 on the live domain until it is added to

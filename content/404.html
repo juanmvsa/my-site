@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
@@ -11,20 +11,20 @@
 </head>
 <body>
 
-<table class="header">
-    <tr>
-        <td class="width-auto">
-            <h1 class="title">Juan Vásquez</h1>
-            <a href="/">back to the homepage</a>
-        </td>
-        <td style="text-align: right; vertical-align: top; width: 1%; white-space: nowrap;">
-            <span style="text-transform: uppercase; font-weight: bold; display: block; margin: 0;">Error</span>
-            <span style="display: block; margin: 0;">404</span>
-        </td>
-    </tr>
-</table>
+<header class="site-header">
+  <div class="site-header__main">
+    <h1 class="title">Juan Vásquez</h1>
+    <p><a href="/">back to the homepage</a> · <a href="/es/" hreflang="es" lang="es">volver al inicio</a></p>
+  </div>
+  <div class="site-header__meta">
+    <p><strong class="label">Error</strong> 404</p>
+  </div>
+</header>
 
+<main>
 <p>That page does not exist. It may have been renamed or removed.</p>
+<p lang="es">Esa página no existe. Puede que se haya renombrado o eliminado.</p>
+</main>
 
 </body>
 </html>

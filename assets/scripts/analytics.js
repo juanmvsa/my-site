@@ -169,11 +169,11 @@ function track(name, data) {
 }
 
 function trackClicks() {
-  // delegated at document level so it runs after the button's inline onclick,
-  // which means the language has already switched when we read it.
   document.addEventListener("click", (event) => {
-    if (event.target.closest("#language-toggle")) {
-      track("language_toggled", { language: document.documentElement.lang });
+    // the en/es links lead to the other language's page; record which one was chosen.
+    const languageLink = event.target.closest("[data-set-language]");
+    if (languageLink) {
+      track("language_toggled", { language: languageLink.getAttribute("data-set-language") });
       return;
     }
 
@@ -270,14 +270,8 @@ function showConsentBanner() {
     decline.textContent = text.decline;
   }
 
-  // follow the en/es toggle while the banner is open.
-  function onToggle(event) {
-    if (event.target.closest("#language-toggle")) render();
-  }
-  document.addEventListener("click", onToggle);
-
+  // each language has its own page, so the banner's language never changes while it is open.
   function close() {
-    document.removeEventListener("click", onToggle);
     banner.remove();
   }
 

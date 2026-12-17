@@ -1,0 +1,1304 @@
+documents:
+  resume:
+    title:
+      en: Juan Vásquez — Résumé
+      es: Juan Vásquez — Currículum
+    description:
+      en: 'Résumé of Juan Vásquez, Generative AI Technical Lead: machine learning, NLP and MLOps.'
+      es: 'Currículum de Juan Vásquez, Líder Técnico de IA Generativa: aprendizaje de máquina, PLN y MLOps.'
+    role:
+      en: Generative AI Technical Lead, Datalab<br/>Machine Learning · NLP · MLOps
+      es: Líder Técnico de IA Generativa, Datalab<br/>Aprendizaje de Máquina · PLN · MLOps
+    reach:
+    - - en: Email
+        es: Correo
+      - '@email'
+    - - en: Phone
+        es: Teléfono
+      - '@phone'
+    - - en: Based in
+        es: Ubicación
+      - en: Mexico
+        es: México
+    - - Scholar
+      - <a href="https://scholar.google.com/citations?user=IoQWQakAAAAJ&amp;hl=en">Google Scholar</a>
+    - - GitHub
+      - <a href="https://github.com/juanmvsa">github.com/juanmvsa</a>
+    - - LinkedIn
+      - <a href="https://www.linkedin.com/in/juanmvs">in/juanmvs</a>
+    toc:
+    - - profile
+      - en: Profile
+        es: Perfil
+    - - experience
+      - en: Experience
+        es: Experiencia
+    - - education
+      - en: Education
+        es: Educación
+    - - skills
+      - en: Skills
+        es: Habilidades
+    - - publications
+      - en: Publications
+        es: Publicaciones
+    - - honors
+      - en: Honors
+        es: Honores
+    sections:
+    - id: profile
+      title:
+        en: Profile
+        es: Perfil
+      blocks:
+      - p:
+          en: AI technical lead with more than 7 years of daily work in machine learning and software development. I design, build, and evaluate LLM systems, RAG, and production NLP pipelines over large-scale text, audio, and video data, with rigorous evaluation at every stage. International experience as a PhD research assistant at the University of Colorado Boulder; I have led teams of up to 10 people.
+          es: Líder técnico de IA con más de 7 años de trabajo diario en aprendizaje automático y desarrollo de software. Diseño, implemento y evalúo sistemas de LLM, RAG y pipelines de PLN en producción sobre datos masivos de texto, audio y video, con evaluación rigurosa de cada etapa. Cuento con experiencia internacional como asistente de investigación de doctorado en la University of Colorado Boulder; he liderado equipos de hasta 10 personas.
+    - id: experience
+      title:
+        en: Experience
+        es: Experiencia
+      blocks:
+      - job: job.datalab
+      - job: job.neurona
+      - job: job.contract-projects-with-private
+      - job: job.university-of-colorado-boulder
+      - job: job.university-of-arizona
+      - job: job.abiogenesis-project-fundaci-n
+    - id: education
+      title:
+        en: Education
+        es: Educación
+      blocks:
+      - job: edu.university-of-colorado-boulder
+      - job: edu.universidad-nacional-aut-noma
+      - job: edu.universidad-iberoamericana
+    - id: skills
+      class: skills
+      title:
+        en: Skills
+        es: Habilidades
+      blocks:
+      - skill: programming-and-data
+      - skill: machine-learning-and-modeling
+      - skill: llms-and-neurosymbolic-systems
+      - skill: statistics-and-experimentation
+      - skill: databricks
+      - skill: mlops-resume
+      - skill: leadership-and-business
+      - skill: languages
+    - id: publications
+      title:
+        en: Selected Publications
+        es: Publicaciones Seleccionadas
+      blocks:
+      - pubs:
+        - discovering-conceptual-metaphors-across-2026
+        - homo-mex-a-mexican-2023
+        - classifying-organized-criminal-violence-2023
+        - heterocorpus-a-corpus-for-2022
+        - bert-based-approach-for-2021
+    - id: honors
+      title:
+        en: Honors and Community Leadership
+        es: Honores y Liderazgo en la Comunidad
+      blocks:
+      - h3:
+          en: Talks and awards
+          es: Charlas y premios
+      - entry: resume-honors.01-the-state-of-nlp
+      - entry: resume-honors.02-rest-mex-shared-task
+      - h3:
+          en: Organizing and reviewing
+          es: Organización y revisión
+      - entry: resume-honors.04-queer-in-ai-workshop
+      - entry: resume-honors.05-homo-mex-shared-tasks
+      - entry: resume-honors.06-comia-2024
+      - entry: resume-honors.07-naacl-2024-lrec-coling
+      - h3:
+          en: Summer schools
+          es: Escuelas de verano
+      - entry: resume-honors.09-lxmls-2023-esslli-2023
+  academic:
+    title:
+      en: Juan Vásquez — Academic CV
+      es: Juan Vásquez — CV académico
+    description:
+      en: 'Academic CV of Juan Vásquez: publications, teaching, service and research in machine learning and NLP.'
+      es: 'CV académico de Juan Vásquez: publicaciones, docencia, servicio e investigación en aprendizaje de máquina y PLN.'
+    role:
+      en: Generative AI Technical Lead, Datalab<br/>Researcher in machine learning and natural language processing
+      es: Líder Técnico de IA Generativa, Datalab<br/>Investigador en aprendizaje de máquina y procesamiento del lenguaje natural
+    interests:
+      en: 'Natural language processing for social good: hate-speech detection and language resources for LGBTQ+ communities in Spanish and English, conceptual metaphor and media framing, and neurosymbolic LLM systems that are validated, cited and auditable.'
+      es: 'Procesamiento del lenguaje natural con impacto social: detección de discurso de odio y recursos lingüísticos para comunidades LGBTQ+ en español e inglés, metáfora conceptual y encuadre mediático, y sistemas neurosimbólicos con LLM que se validan, citan sus fuentes y pueden auditarse.'
+    reach:
+    - - en: Email
+        es: Correo
+      - '@email'
+    - - en: Phone
+        es: Teléfono
+      - '@phone'
+    - - en: Based in
+        es: Ubicación
+      - en: Mexico
+        es: México
+    - - Web
+      - en: <a href="https://juan-vasquez.com">juan-vasquez.com</a>
+        es: <a href="https://juan-vasquez.com/es/">juan-vasquez.com</a>
+    - - Scholar
+      - en: <a href="https://scholar.google.com/citations?user=IoQWQakAAAAJ&amp;hl=en">Google Scholar</a>
+        es: <a href="https://scholar.google.com/citations?user=IoQWQakAAAAJ&amp;hl=es">Google Scholar</a>
+    - - GitHub
+      - <a href="https://github.com/juanmvsa">github.com/juanmvsa</a>
+    - - LinkedIn
+      - <a href="https://www.linkedin.com/in/juanmvs">in/juanmvs</a>
+    toc:
+    - - education
+      - en: Education
+        es: Educación
+    - - schools
+      - en: Schools
+        es: Escuelas
+    - - publications
+      - en: Publications
+        es: Publicaciones
+    - - teaching
+      - en: Teaching
+        es: Docencia
+    - - employment
+      - en: Employment
+        es: Empleo
+    - - service
+      - en: Service
+        es: Servicio
+    - - volunteering
+      - en: Volunteering
+        es: Voluntariado
+    - - skills
+      - en: Skills
+        es: Habilidades
+    sections:
+    - id: education
+      title:
+        en: Education
+        es: Educación
+      blocks:
+      - job: edu.university-of-colorado-boulder
+      - job: edu.universidad-nacional-aut-noma
+      - job: edu.universidad-iberoamericana
+    - id: schools
+      title:
+        en: Schools and Workshops
+        es: Escuelas y Talleres
+      blocks:
+      - entry: schools.00-34th-european-summer-school
+      - entry: schools.01-13th-lisbon-machine-learning
+      - entry: schools.02-neurosymbolic-programming-summer-school
+      - entry: schools.03-data-science-workshop
+    - id: publications
+      title:
+        en: Publications
+        es: Publicaciones
+      blocks:
+      - h3: Preprints
+      - pubs:
+        - discovering-conceptual-metaphors-across-2026
+      - h3:
+          en: Peer-reviewed
+          es: Revisadas por pares
+      - pubs:
+        - dehumanization-of-lgbtq-groups-2025
+        - on-the-robustness-of-2024
+        - overview-of-homo-mex-2024
+        - the-mexican-gayze-a-2024
+        - overview-of-homo-mex-2023
+        - classifying-organized-criminal-violence-2023
+        - homo-mex-a-mexican-2023
+        - overview-of-par-mex-2022
+        - la-felicidad-en-twitter-2022
+        - heterocorpus-a-corpus-for-2022
+        - bert-based-approach-for-2021
+        start: 2
+    - id: teaching
+      title:
+        en: Teaching
+        es: Docencia
+      blocks:
+      - entry: teaching.00-csci-5839-introduction-to
+      - entry: teaching.01-csci-4622-machine-learning
+      - entry: teaching.02-csci-3155-principles-of
+      - entry: teaching.03-csci-ling-5832-natural
+      - entry: teaching.04-csci-1300-starting-computing
+      - entry: teaching.05-introduction-to-programming-with
+      - entry: teaching.06-introduction-to-natural-language
+    - id: employment
+      title:
+        en: Employment
+        es: Empleo
+      blocks:
+      - job: job.datalab
+      - job: job.university-of-colorado-boulder
+      - job: job.neurona
+      - job: job.university-of-arizona
+      - job: job.contract-projects-with-private
+      - job: job.abiogenesis-project-fundaci-n
+      - job: job.beet-consulting
+      - job: job.gmec-consulting
+    - id: service
+      title:
+        en: Service and Academic Activities
+        es: Servicio y Actividades Académicas
+      blocks:
+      - h3:
+          en: Organizing
+          es: Organización
+      - entry: service.01-queer-in-ai-workshop
+      - entry: service.02-52nd-acm-sigplan-symposium
+      - entry: service.03-14th-out-in-stem
+      - entry: service.04-queer-in-ai-workshop
+      - entry: service.05-homo-mex-shared-tasks
+      - h3:
+          en: Program committees and reviewing
+          es: Comités de programa y revisión
+      - entry: service.07-joint-international-conference-on
+      - entry: service.08-annual-conference-of-the
+      - entry: service.09-xvi-mexican-congress-of
+      - entry: service.10-mexican-international-conference-on
+      - h3:
+          en: Talks and awards
+          es: Charlas y premios
+      - entry: service.12-the-state-of-nlp
+      - entry: service.13-hate-speech-detection-using
+      - entry: service.14-heterocorpus-detecci-n-y
+      - entry: service.15-heterocorpus-a-corpus-for
+      - entry: service.16-rest-mex-shared-task
+      - entry: service.17-applied-artificial-intelligence-for
+    - id: volunteering
+      title:
+        en: Volunteering
+        es: Voluntariado
+      blocks:
+      - job: vol.out-in-stem-ostem
+      - job: vol.plural-ibero-universidad-iberoamericana
+    - id: skills
+      class: skills
+      title:
+        en: Skills
+        es: Habilidades
+      blocks:
+      - skill: programming-and-data
+      - skill: machine-learning-and-modeling
+      - skill: llms-and-neurosymbolic-systems
+      - skill: statistics-and-experimentation
+      - skill: mlops
+      - skill: languages
+entries:
+  edu.university-of-colorado-boulder:
+    kicker:
+      en: 'Doctoral studies in Computer Science · no degree conferred · Specialization: Neurosymbolic NLP'
+      es: 'Estudios de doctorado en Ciencias de la Computación · sin obtención del grado · Especialización: PLN neurosimbólico'
+    venue: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA
+      es: Boulder, Colorado, EE. UU.
+    dates:
+      en: August 2023 – December 2026
+      es: agosto 2023 – diciembre 2026
+    facts:
+    - - en: Focus
+        es: Enfoque
+      - en: Machine Learning and NLP
+        es: Aprendizaje de Máquina y PLN
+    - - en: Adviser
+        es: Asesoría
+      - en: Dr. Maria Leonor Pacheco
+        es: Maria Leonor Pacheco
+    - - en: Co-adviser
+        es: Coasesoría
+      - en: Dr. Alexis Palmer
+        es: Alexis Palmer
+    items: []
+    resume:
+      facts: null
+  edu.universidad-nacional-aut-noma:
+    kicker:
+      en: 'M.S. in Computer Science · Specialization: AI'
+      es: 'Maestría en Ciencias de la Computación · Especialización: IA'
+    venue: Universidad Nacional Autónoma de México (UNAM)
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: August 2021 – May 2023
+      es: agosto 2021 – mayo 2023
+    facts:
+    - - en: Adviser
+        es: Asesoría
+      - en: Dr. Gemma Bel Enguix
+        es: Gemma Bel Enguix
+    - - en: Co-adviser
+        es: Coasesoría
+      - en: Dr. Karla Ramírez Pulido
+        es: Karla Ramírez Pulido
+    - - en: Thesis
+        es: Tesis
+      - en: <i>Detection of digital LGBT+phobia in Mexican Spanish with neural learning algorithms and a formal-semantics-based approach using lambda calculus.</i>
+        es: <i>Detección de LGBT+fobia digital en español de México con algoritmos de aprendizaje neuronal y un enfoque basado en semántica formal con cálculo lambda.</i>
+    items: []
+    resume:
+      kicker:
+        en: 'MSc in Computer Science · Specialization: AI'
+        es: 'Maestría en Ciencias de la Computación · Especialización: IA'
+      venue: UNAM
+      facts: null
+  edu.universidad-iberoamericana:
+    kicker:
+      en: B.S. in Engineering Physics
+      es: Licenciatura en Ingeniería Física
+    venue: Universidad Iberoamericana
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: January 2015 – December 2019
+      es: enero 2015 – diciembre 2019
+    facts:
+    - - en: Adviser
+        es: Asesoría
+      - en: Dr. Salvador Carrillo Moreno
+        es: Salvador Carrillo Moreno
+    - - en: Graduation project
+        es: Proyecto de titulación
+      - en: '<i>Data mining: Searching for Chaos in Polynomial Ordinary Differential Equations.</i>'
+        es: '<i>Minería de datos: búsqueda de caos en ecuaciones diferenciales ordinarias polinomiales.</i>'
+    items: []
+    resume:
+      kicker:
+        en: BSc in Engineering Physics
+        es: Licenciatura en Ingeniería Física
+      facts: null
+  schools.00-34th-european-summer-school:
+    kicker:
+      en: Summer school
+      es: Escuela de verano
+    venue: 34th European Summer School in Logic, Language and Information (ESSLLI 2023)
+    venue_sub: University of Ljubljana, <span class="nowrap">Faculty of Computer and Information Science</span>
+    where:
+      en: Ljubljana, Slovenia
+      es: Liubliana, Eslovenia
+    dates:
+      en: July 31 – August 11, 2023
+      es: 31 de julio – 11 de agosto de 2023
+  schools.01-13th-lisbon-machine-learning:
+    kicker:
+      en: Summer school
+      es: Escuela de verano
+    venue: <a href="https://juan-vasquez.com/files/certificates/lxmls_2023.pdf">13th Lisbon Machine Learning Summer School (LxMLS 2023)</a>
+    venue_sub: Instituto Superior Técnico
+    where:
+      en: Lisbon, Portugal
+      es: Lisboa, Portugal
+    dates:
+      en: July 14 – 20, 2023
+      es: 14 – 20 de julio de 2023
+  schools.02-neurosymbolic-programming-summer-school:
+    kicker:
+      en: Summer school
+      es: Escuela de verano
+    venue: <a href="https://juan-vasquez.com/files/certificates/caltech_2022.pdf">Neurosymbolic Programming Summer School</a>
+    venue_sub: California Institute of Technology (Caltech)
+    where:
+      en: Pasadena, California, USA
+      es: Pasadena, California, EE. UU.
+    dates:
+      en: July 11 – 13, 2022
+      es: 11 – 13 de julio de 2022
+  schools.03-data-science-workshop:
+    kicker:
+      en: Workshop · six two-hour sessions
+      es: Taller · seis sesiones de dos horas
+    venue:
+      en: Data Science Workshop
+      es: Taller de Ciencia de Datos
+    venue_sub: Universidad Iberoamericana
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: March – April 2018
+      es: marzo – abril de 2018
+  teaching.00-csci-5839-introduction-to:
+    kicker:
+      en: Teaching Assistant
+      es: Asistente de docencia
+    venue: 'CSCI 5839: Introduction to User-Centered Design'
+    venue_sub: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA
+      es: Boulder, Colorado, EE. UU.
+    dates:
+      en: Spring 2026
+      es: primavera 2026
+  teaching.01-csci-4622-machine-learning:
+    kicker:
+      en: Teaching Assistant
+      es: Asistente de docencia
+    venue: 'CSCI 4622: Machine Learning'
+    venue_sub: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA
+      es: Boulder, Colorado, EE. UU.
+    dates:
+      en: Spring and Fall 2025
+      es: primavera y otoño 2025
+  teaching.02-csci-3155-principles-of:
+    kicker:
+      en: Teaching Assistant
+      es: Asistente de docencia
+    venue: 'CSCI 3155: Principles of Programming Languages'
+    venue_sub: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA
+      es: Boulder, Colorado, EE. UU.
+    dates:
+      en: Fall 2024
+      es: otoño 2024
+  teaching.03-csci-ling-5832-natural:
+    kicker:
+      en: Teaching Assistant
+      es: Asistente de docencia
+    venue: 'CSCI/LING 5832: Natural Language Processing'
+    venue_sub: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA
+      es: Boulder, Colorado, EE. UU.
+    dates:
+      en: Spring 2024
+      es: primavera 2024
+  teaching.04-csci-1300-starting-computing:
+    kicker:
+      en: Teaching Assistant
+      es: Asistente de docencia
+    venue: 'CSCI 1300: Starting Computing'
+    venue_sub: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA
+      es: Boulder, Colorado, EE. UU.
+    dates:
+      en: Fall 2023
+      es: otoño 2023
+  teaching.05-introduction-to-programming-with:
+    kicker:
+      en: Main Instructor
+      es: Profesor del curso
+    venue:
+      en: Introduction to Programming with Python
+      es: Introducción a la Programación con Python
+    venue_sub: Preparatoria Iberoamericana
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: January – July 2023
+      es: enero – julio de 2023
+  teaching.06-introduction-to-natural-language:
+    kicker:
+      en: Main Instructor
+      es: Profesor del curso
+    venue:
+      en: 'Introduction to Natural Language Processing with Python, parts <a href="https://juan-vasquez.com/files/certificates/curso_pln_i_2022.pdf">I</a> and <a href="https://juan-vasquez.com/files/certificates/curso_pln_ii_2022.pdf">II</a> (course materials: <a href="https://github.com/juanmvsa/CursoPLN-UNAM">part I</a>, <a href="https://github.com/juanmvsa/CursoPLN2-UNAM">part II</a>)'
+      es: 'Introducción al Procesamiento del Lenguaje Natural con Python, partes <a href="https://juan-vasquez.com/files/certificates/curso_pln_i_2022.pdf">I</a> y <a href="https://juan-vasquez.com/files/certificates/curso_pln_ii_2022.pdf">II</a> (materiales del curso: <a href="https://github.com/juanmvsa/CursoPLN-UNAM">parte I</a>, <a href="https://github.com/juanmvsa/CursoPLN2-UNAM">parte II</a>)'
+    venue_sub:
+      en: Faculty of Engineering, UNAM
+      es: Facultad de Ingeniería, UNAM
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: September 2021 – July 2022
+      es: septiembre 2021 – julio 2022
+  job.datalab:
+    kicker:
+      en: Generative AI Technical Lead
+      es: Líder Técnico de IA Generativa
+    venue: Datalab
+    where:
+      en: Mexico (remote)
+      es: México (remoto)
+    dates:
+      en: May 2026 – present
+      es: mayo 2026 – presente
+    items:
+    - title:
+        en: Neurosymbolic platform
+        es: Plataforma neurosimbólica
+      points:
+      - en: Designed, built, and evaluated from scratch a platform that generates technical process documentation for a regulated industry, cutting preparation time from weeks to minutes.
+        es: Diseñé, implementé y evalué desde cero una plataforma que genera documentación técnica de procesos para un sector regulado, reduciendo el tiempo de elaboración de semanas a minutos.
+      - en: 'Flow: task specification → LLM drafting → validation with deterministic rules → rendering → quality control → complete document package.'
+        es: 'Flujo: especificación de la tarea → redacción con LLM → validación con reglas determinísticas → renderizado → control de calidad → paquete completo de documentos.'
+    - title:
+        en: Drafting and validation
+        es: Redacción y validación
+      points:
+      - en: The LLM (Claude API, with structured outputs and <i>prompt caching</i>) drafts only Markdown and JSON content, validated against per-document-class schemas.
+        es: El LLM (API de Claude, con salidas estructuradas y <i>prompt caching</i>) redacta solo contenido en Markdown y JSON, validado contra esquemas por clase de documento.
+      - en: A deterministic program fixes the structure and a closed design system renders the final documents.
+        es: Un programa determinista fija la estructura y un sistema de diseño cerrado renderiza los documentos finales.
+      - en: When the content cites a regulation, the platform retrieves it from a confidential corpus and verifies that it matches the source (RAG).
+        es: Cuando el contenido cita una normativa, la plataforma la recupera de un corpus confidencial y verifica que coincida con la fuente (RAG).
+    - title:
+        en: Two-layer quality control
+        es: Control de calidad en dos capas
+      points:
+      - en: Deterministic checks of structure, layout, and length reject any truncated or malformed document before human review; this is how I found that documents truncated by the token limit were being delivered as complete.
+        es: Verificaciones deterministas de estructura, diseño y extensión rechazan todo documento truncado o fuera de estructura antes de la revisión humana; así detecté que documentos truncados por el límite de tokens se entregaban como completos.
+      - en: A multimodal judge (<i>LLM-as-judge</i>) evaluates the image of each page, and only rejected pages are regenerated.
+        es: Un juez multimodal (<i>LLM-as-judge</i>) evalúa la imagen de cada página y solo se regenera lo rechazado.
+    - title:
+        en: Production
+        es: Producción
+      points:
+      - en: Docker on Fly.io, Terraform, and checkpoints for long-running jobs.
+        es: Docker sobre Fly.io, Terraform y checkpoints para trabajos largos.
+      - en: More than 160 test files, pixel-by-pixel visual regression, and offline evaluation in GitHub Actions before every deployment.
+        es: Más de 160 archivos de prueba, regresión visual píxel a píxel y evaluación offline en GitHub Actions antes de cada despliegue.
+      - en: I quantified <i>prompt caching</i> per call type and, based on that measurement, set as a parameter the reuse threshold above which caching lowers the cost per run.
+        es: Cuantifiqué el <i>prompt caching</i> por tipo de llamada y, con esa medición, fijé como parámetro el umbral de reutilización a partir del cual el caché reduce el costo por corrida.
+    - title:
+        en: Production audit
+        es: Auditoría de producción
+      points:
+      - en: 'Analyzed 50 runs (June–July 2026): of the 42 with a verdict, the judge approved 24 (<span class="num">57%</span>).'
+        es: 'Analicé 50 corridas (junio–julio 2026): de 42 con veredicto, el juez aprobó 24 (<span class="num">57%</span>).'
+      - en: Found that rejected runs were delivered the same way as approved ones, a survivorship bias from failures without a verdict, and five mixed versions of the evaluator; proposed separating verdict from delivery status and versioning every run.
+        es: Detecté que las rechazadas se entregaban igual que las aprobadas, un sesgo de supervivencia por fallas sin veredicto y cinco versiones del evaluador mezcladas; propuse separar veredicto y estado de entrega, y versionar cada corrida.
+    - title:
+        en: Sampling design
+        es: Diseño muestral
+      points:
+      - en: 'Sampling plan for a public tender: <span class="num">2,400</span> surveys stratified by city, <span class="num">95%</span> confidence, ±2 percentage-point margin of error, and statistical power ≥ <span class="num">80%</span>, validated with two independent methods.'
+        es: 'Plan de muestreo para una licitación pública: <span class="num">2,400</span> encuestas estratificadas por ciudad, <span class="num">95%</span> de confianza, margen de ±2 puntos porcentuales y poder estadístico ≥ <span class="num">80%</span>, validado con dos métodos independientes.'
+  job.university-of-colorado-boulder:
+    kicker:
+      en: Doctoral Researcher (ML and NLP)
+      es: Investigador Doctoral (ML y PLN)
+    venue: University of Colorado Boulder
+    where:
+      en: Boulder, Colorado, USA (in person)
+      es: Boulder, Colorado, EE. UU. (presencial)
+    dates:
+      en: August 2023 – December 2026
+      es: agosto 2023 – diciembre 2026
+    items:
+    - title:
+        en: GPU audio pipeline
+        es: Pipeline de audio en GPU
+      points:
+      - en: Developed a GPU-accelerated pipeline over <span class="num">1 TB</span> of podcast audio that combines transcription with WhisperX, speaker diarization with pyannote.audio, and 8 transformer classifiers, with experiment tracking in Weights & Biases.
+        es: Desarrollé un pipeline acelerado por GPU sobre <span class="num">1 TB</span> de audio de podcasts, que combina transcripción con WhisperX, identificación de hablantes con pyannote.audio y 8 clasificadores transformer, con seguimiento de experimentos en Weights & Biases.
+      - en: Compilation with torch.compile and BFloat16 quantization on H100/A100 GPUs cut runtime <span class="num">4.5×</span>.
+        es: La compilación con torch.compile y la cuantización a BFloat16 en GPUs H100/A100 redujeron el tiempo de ejecución 4.5 veces.
+      - en: The pipeline underpins the conceptual-metaphor analysis published as an <a href="https://arxiv.org/abs/2608.06652">arXiv preprint (2026)</a>.
+        es: El pipeline sustenta el análisis de metáforas conceptuales publicado como <a href="https://arxiv.org/abs/2608.06652">preprint en arXiv (2026)</a>.
+      - en: The paper presenting the software is in final preparation for the journal SoftwareX.
+        es: El artículo que presenta el software está en fase final de preparación para la revista SoftwareX.
+    - title:
+        en: Conceptual metaphors
+        es: Metáforas conceptuales
+      points:
+      - en: Applied the pipeline to more than 21 podcast series to extract linguistic metaphors without supervision and cluster them into the conceptual metaphors that reveal each outlet's framing, after deduplicating content with a semantic-similarity detector in SentenceTransformers (50 to <span class="num">100×</span> faster on GPU).
+        es: Apliqué el pipeline a más de 21 series de podcasts para extraer metáforas lingüísticas sin supervisión y agruparlas en las metáforas conceptuales que revelan el encuadre de cada emisor, tras deduplicar el contenido con un detector de similitud semántica en SentenceTransformers (50 a 100 veces más rápido en GPU).
+      - en: 'The analysis showed systematic framing differences between left- and right-leaning podcasts: the former tend to conceptualize media news as a weapon, while the latter describe the economy as a system subject to vertical changes.'
+        es: El análisis mostró diferencias sistemáticas de encuadre entre podcasts de izquierda y de derecha; los primeros tienden a conceptualizar las noticias de los medios como un arma, mientras que los segundos describen la economía como un sistema sujeto a cambios verticales.
+    - title:
+        en: Mentoring
+        es: Mentoría
+      points:
+      - en: Mentored the lab's undergraduate and master's students in experimental design, code review, and scientific writing, and coordinated the annotation team that produced the evaluation datasets.
+        es: Brindé mentoría a estudiantes de licenciatura y maestría del laboratorio en diseño experimental, revisión de código y redacción científica, y coordiné al equipo de anotación que produjo los conjuntos de datos de evaluación.
+    - title:
+        en: AMR graphs and GNNs
+        es: Grafos AMR y GNN
+      points:
+      - en: Transformed <span class="num">11,000</span> documents into Abstract Meaning Representation (AMR) graphs and compared graph neural networks (GNNs) such as GAT (Graph Attention Network), GCN (Graph Convolutional Network), and GraphSAGE against baselines, with ablations and error analysis.
+        es: Transformé <span class="num">11,000</span> documentos en grafos de representación abstracta de significado (AMR, Abstract Meaning Representation) y comparé redes neuronales de grafos (GNN) como GAT (Graph Attention Network), GCN (Graph Convolutional Network) y GraphSAGE contra líneas base, con ablaciones y análisis de errores.
+      - en: That comparison set the lab's baselines for interpretable document classification with neurosymbolic architectures, and the ablations showed which parts of the graph carried signal and which only noise.
+        es: Esa comparación fijó las líneas base del laboratorio para la clasificación interpretable de documentos con arquitecturas neurosimbólicas, y las ablaciones señalaron qué partes del grafo aportaban señal y cuáles solo ruido.
+    resume:
+      kicker:
+        en: PhD Researcher (ML and NLP)
+        es: Investigador Doctoral (ML y PLN)
+      where:
+        en: USA (in person)
+        es: EE. UU. (presencial)
+  job.neurona:
+    kicker:
+      en: Conversational AI Technical Lead
+      es: Líder Técnico de IA Conversacional
+    venue: Neurona
+    where:
+      en: Mexico (remote, part-time)
+      es: México (remoto, tiempo parcial)
+    dates:
+      en: December 2023 – May 2026
+      es: diciembre 2023 – mayo 2026
+    items:
+    - title:
+        en: Conversational agent
+        es: Agente conversacional
+      points:
+      - en: Led the development of a conversational AI agent that gives companies a confidential 24/7 guidance channel for people experiencing workplace violence, from its first version through production, where every answer cites the protocol it relies on.
+        es: Dirigí el desarrollo de un agente de IA conversacional que ofrece a las empresas un canal confidencial 24/7 de orientación para personas que viven violencia laboral, desde su primera versión hasta su operación en producción, en la que cada respuesta cita el protocolo en que se apoya.
+    - title:
+        en: Team leadership
+        es: Liderazgo de equipo
+      points:
+      - en: Coordinated a team of up to 10 people with data, engineering, and sexual-harassment-prevention backgrounds.
+        es: Coordiné un equipo de hasta 10 personas con perfiles de datos, ingeniería y prevención del acoso sexual.
+      - en: With the specialists, I turned the care protocols into acceptance criteria that every answer must meet, and those criteria defined the reference set against which every version of the agent is evaluated before deployment.
+        es: Con los especialistas convertí los protocolos de atención en criterios de aceptación que cada respuesta debe cumplir, y esos criterios definieron el conjunto de referencia contra el que se evalúa toda versión del agente antes de desplegarse.
+    - title: RAG
+      points:
+      - en: Designed the retrieval-augmented generation (RAG) architecture from those criteria.
+        es: Planteé la arquitectura de generación aumentada por recuperación (RAG) a partir de esos criterios.
+      - en: Because the specialist-curated knowledge base is bounded, an in-memory FAISS vector index was enough and avoided depending on external services; that index feeds an agent based on Llama 3.3.
+        es: Dado que la base de conocimientos, curada por los especialistas, es acotada, un índice vectorial en memoria con FAISS bastó y evitó depender de servicios externos; ese índice alimenta un agente basado en Llama 3.3.
+      - en: The agent cited the correct source in <span class="num">100%</span> of evaluation queries and covered <span class="num">93%</span> of the expected keywords; the remaining gap was in the wording, not the retrieval, so I iterated on the prompts rather than the index.
+        es: El agente citó la fuente correcta en el <span class="num">100%</span> de las consultas de evaluación y cubrió el <span class="num">93%</span> de las palabras clave esperadas; el margen restante estaba en la redacción, no en la recuperación, así que iteré sobre los prompts y no sobre el índice.
+    - title:
+        en: Production and monitoring
+        es: Producción y monitoreo
+      points:
+      - en: Put the agent into production on vLLM, behind a FastAPI API with guardrails that block answers outside the protocol, with experiments in MLflow and regression tests in GitHub Actions.
+        es: Puse el agente en producción sobre vLLM, detrás de una API en FastAPI con guardrails que bloquean respuestas fuera del protocolo, con experimentos en MLflow y pruebas de regresión en GitHub Actions.
+      - en: Monitoring of latency, retrieval failures, and query drift detects, before users do, when an answer stops being grounded in the correct source, and periodic reindexing with Airflow incorporates the specialists' updates.
+        es: El monitoreo de latencia, fallos de recuperación y cambios en las consultas detecta, antes que los usuarios, cuándo una respuesta deja de apoyarse en la fuente correcta, y el reindexado periódico con Airflow incorpora las actualizaciones de los especialistas.
+  job.university-of-arizona:
+    kicker:
+      en: NLP Consultant
+      es: Consultor de PLN
+    venue: University of Arizona
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: March 2023 – August 2023
+      es: marzo 2023 – agosto 2023
+    items:
+    - title:
+        en: Multi-label classification
+        es: Clasificación multietiqueta
+      points:
+      - en: Built ETL pipelines over a multilingual corpus of <span class="num">61,000</span> news articles and fine-tuned transformer models (mBERT, multilingual BERT) for multi-label classification, reaching <span class="num">87%</span> macro F1 on Spanish-language news.
+        es: Construí pipelines ETL sobre un corpus multilingüe de <span class="num">61,000</span> artículos de noticias y realicé el ajuste fino de modelos transformer (mBERT, BERT multilingüe) para clasificación multietiqueta, con <span class="num">87%</span> de macro F1 en noticias en español.
+    - title:
+        en: Peer-reviewed research
+        es: Investigación revisada por pares
+      points:
+      - en: Co-authored a peer-reviewed analysis (<a href="https://aclanthology.org/2023.case-1.1/">CASE, RANLP 2023</a>) on cross-country model transfer in low-resource settings with the University of Arizona research team.
+        es: Fui coautor de un análisis revisado por pares (<a href="https://aclanthology.org/2023.case-1.1/">CASE, RANLP 2023</a>) sobre la transferencia de modelos entre países en entornos de bajos recursos, con el equipo de investigación de la University of Arizona.
+      - en: The study compared classical machine learning algorithms with LLMs and confirmed that BERT-style models performed best at identifying violent behavior by organized crime and state forces.
+        es: El estudio comparó algoritmos clásicos de aprendizaje de máquina con LLM y confirmó que los modelos tipo BERT ofrecían el mejor desempeño para identificar conductas de violencia del crimen organizado y de las fuerzas del Estado.
+  job.contract-projects-with-private:
+    kicker:
+      en: Independent Consultant
+      es: Consultor Independiente
+    venue:
+      en: Contract projects with private companies
+      es: Proyectos por contrato con empresas privadas
+    where:
+      en: Mexico (remote)
+      es: México (remoto)
+    dates:
+      en: 2021 – present
+      es: 2021 – presente
+    items:
+    - title:
+        en: Databricks data platforms
+        es: Plataformas de datos en Databricks
+      points:
+      - en: Implemented several clients' data platforms on Databricks, with Delta Lake for ingestion and transformation, Unity Catalog for data governance, and Workflows for scheduled jobs.
+        es: Implementé en Databricks la plataforma de datos de varios clientes, con Delta Lake para la ingesta y transformación, Unity Catalog para el gobierno de datos y Workflows para los trabajos programados.
+      - en: Business teams consume the results in Databricks SQL dashboards, so every metric they see comes from the same governed table that feeds the models.
+        es: Los equipos de negocio consumen los resultados en tableros de Databricks SQL, de modo que cada indicador que ven proviene de la misma tabla gobernada que alimenta a los modelos.
+    - title:
+        en: Models in production
+        es: Modelos en producción
+      points:
+      - en: Deployed predictive models in batch, online, or streaming mode, depending on the frequency the business needed.
+        es: Desplegué modelos predictivos por lotes, en línea o en streaming, según la frecuencia que el negocio necesitaba.
+      - en: The lifecycle is managed in MLflow and Model Registry, Feature Store ensures training and inference share the same computations, and automated retraining with Kubeflow Pipelines, Airflow, and GitHub Actions responds to degradation observed in monitoring rather than to a fixed schedule.
+        es: El ciclo de vida se gestiona en MLflow y Model Registry, Feature Store garantiza que entrenamiento e inferencia compartan los mismos cálculos, y el reentrenamiento automatizado con Kubeflow Pipelines, Airflow y GitHub Actions responde a la degradación observada en el monitoreo y no a un calendario fijo.
+  job.abiogenesis-project-fundaci-n:
+    kicker:
+      en: Software Developer (Computer Vision)
+      es: Desarrollador de Software (Visión Computacional)
+    venue: Abiogenesis Project – Fundación Cisneros
+    where:
+      en: Monterrey, Mexico
+      es: Monterrey, México
+    dates:
+      en: January 2021 – August 2021
+      es: enero 2021 – agosto 2021
+    items:
+    - title:
+        en: Real-time computer vision
+        es: Visión computacional en tiempo real
+      points:
+      - en: Led the development of a real-time computer vision application that turns physical paintings into interactive experiences (<a href="https://www.rijksakademie.nl/en/residents-advisors-team/lucas-lugarinho">Abiogenesis</a>), deployed in gallery exhibitions.
+        es: Lideré el desarrollo de una aplicación de visión computacional en tiempo real que transforma pinturas físicas en experiencias interactivas (<a href="https://www.rijksakademie.nl/en/residents-advisors-team/lucas-lugarinho">Abiogenesis</a>), desplegada en exposiciones de galería.
+      - en: Curated and annotated the in-house dataset used to train the object detector.
+        es: Curé y anoté el conjunto de datos propio con el que se entrenó el detector de objetos.
+    resume:
+      items:
+      - title:
+          en: Real-time computer vision
+          es: Visión computacional en tiempo real
+        points:
+        - en: Led the development of a real-time computer vision application that turns physical paintings into interactive experiences, deployed in gallery exhibitions.
+          es: Lideré el desarrollo de una aplicación de visión computacional en tiempo real que transforma pinturas físicas en experiencias interactivas, desplegada en exposiciones de galería.
+        - en: Curated and annotated the in-house dataset used to train the object detector.
+          es: Curé y anoté el conjunto de datos propio con el que se entrenó el detector de objetos.
+  job.beet-consulting:
+    kicker:
+      en: Data Consultant
+      es: Consultor de Datos
+    venue: Beet Consulting
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: June 2018 – January 2021
+      es: junio 2018 – enero 2021
+    items:
+    - text:
+        en: Wrote the code for the data preprocessing, analysis, and visualizations requested by clients, and presented the results to executives to give them a clearer picture of their HR departments.
+        es: Escribí el código para el preprocesamiento, el análisis y las visualizaciones de datos que solicitaban los clientes, y presenté los resultados a directivos para darles una visión más clara de sus departamentos de recursos humanos.
+  job.gmec-consulting:
+    kicker:
+      en: Business Analyst
+      es: Analista de Negocios
+    venue: GMEC Consulting
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: October 2014 – July 2016
+      es: octubre 2014 – julio 2016
+    items:
+    - text:
+        en: Researched data for consulting projects in the Mexican energy market and contributed to client presentations.
+        es: Investigué datos para proyectos de consultoría en el mercado energético mexicano y contribuí a las presentaciones para clientes.
+  service.01-queer-in-ai-workshop:
+    kicker:
+      en: Organizer and committee lead
+      es: Organizador y líder de comité
+    venue: Queer in AI Workshop @ NAACL 2025
+    where:
+      en: Albuquerque, New Mexico, USA
+      es: Albuquerque, Nuevo México, EE. UU.
+    dates:
+      en: April – May 2025
+      es: abril – mayo de 2025
+  service.02-52nd-acm-sigplan-symposium:
+    kicker:
+      en: Conference organizer
+      es: Organizador de conferencia
+    venue: 52nd ACM SIGPLAN Symposium on Principles of Programming Languages (POPL 2025)
+    where:
+      en: Denver, Colorado, USA
+      es: Denver, Colorado, EE. UU.
+    dates:
+      en: January 19 – 25, 2025
+      es: 19 – 25 de enero de 2025
+  service.03-14th-out-in-stem:
+    kicker:
+      en: Conference organizer
+      es: Organizador de conferencia
+    venue: 14th out in STEM (oSTEM) Conference
+    where:
+      en: Portland, Oregon, USA
+      es: Portland, Oregón, EE. UU.
+    dates:
+      en: October 17 – 20, 2024
+      es: 17 – 20 de octubre de 2024
+  service.04-queer-in-ai-workshop:
+    kicker:
+      en: Organizer and committee lead
+      es: Organizador y líder de comité
+    venue: Queer in AI Workshop @ NAACL 2024
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: June 2024
+      es: junio de 2024
+  service.05-homo-mex-shared-tasks:
+    kicker:
+      en: Organizer
+      es: Organizador
+    venue:
+      en: HOMO-MEX Shared Tasks at IberLEF
+      es: HOMO-MEX Shared Tasks en IberLEF
+    dates: 2022 – 2024
+  service.07-joint-international-conference-on:
+    kicker:
+      en: Reviewer
+      es: Revisor
+    venue: Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING)
+    dates: 2024, 2025
+  service.08-annual-conference-of-the:
+    kicker:
+      en: Reviewer
+      es: Revisor
+    venue: Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL)
+    dates: '2024'
+  service.09-xvi-mexican-congress-of:
+    kicker:
+      en: Program Committee member
+      es: Miembro del Comité de Programa
+    venue:
+      en: <a href="https://juan-vasquez.com/files/certificates/comia_2024.pdf">XVI Mexican Congress of Artificial Intelligence (COMIA 2024)</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/comia_2024.pdf">XVI Congreso Mexicano de Inteligencia Artificial (COMIA 2024)</a>
+    where:
+      en: Celaya, Mexico
+      es: Celaya, México
+    dates:
+      en: June 3 – 7, 2024
+      es: 3 – 7 de junio de 2024
+  service.10-mexican-international-conference-on:
+    kicker:
+      en: Reviewer
+      es: Revisor
+    venue: Mexican International Conference on Artificial Intelligence (MICAI <a href="https://juan-vasquez.com/files/certificates/micai_2022_reviewer.pdf">2022</a>, 2024)
+    dates: 2022, 2024
+  service.12-the-state-of-nlp:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/acl_2023.pdf">Keynote speaker</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/acl_2023.pdf">Ponente principal (keynote)</a>
+    venue: “The State of NLP in Latin America”
+    venue_sub: Queer in AI Workshop @ ACL 2023
+    where:
+      en: Toronto, Canada
+      es: Toronto, Canadá
+    dates:
+      en: July 9, 2023
+      es: 9 de julio de 2023
+  service.13-hate-speech-detection-using:
+    kicker:
+      en: Guest speaker
+      es: Ponente invitado
+    venue:
+      en: “Hate speech detection using NLP techniques”
+      es: “Detección de discurso de odio con técnicas de PLN”
+    venue_sub: Instituto de Investigaciones en Matemáticas Aplicadas y en Sistemas (IIMAS), UNAM
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: April 13, 2023
+      es: 13 de abril de 2023
+  service.14-heterocorpus-detecci-n-y:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/heterocorpus_gil_2022.pdf">Presenter</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/heterocorpus_gil_2022.pdf">Ponente</a>
+    venue: '“HeteroCorpus: Detección y mitigación del lenguaje heteronormado en inglés”'
+    venue_sub:
+      en: Language Engineering Group (GIL), UNAM
+      es: Grupo de Ingeniería Lingüística (GIL), UNAM
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: September 29, 2022
+      es: 29 de septiembre de 2022
+  service.15-heterocorpus-a-corpus-for:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/naacl_2022.pdf">Presenter</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/naacl_2022.pdf">Ponente</a>
+    venue: '“HeteroCorpus: A Corpus for Heteronormative Language Detection”'
+    venue_sub: 4th Workshop on Gender Bias in NLP @ NAACL 2022
+    where:
+      en: Seattle, Washington, USA
+      es: Seattle, Washington, EE. UU.
+    dates:
+      en: July 15, 2022
+      es: 15 de julio de 2022
+  service.16-rest-mex-shared-task:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/iberlef_2021.pdf">First place</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/iberlef_2021.pdf">Primer lugar</a>
+    venue: Rest-Mex Shared Task on Sentiment Analysis for Mexican Touristic Places, IberLEF 2021
+    where:
+      en: Málaga, Spain
+      es: Málaga, España
+    dates:
+      en: July 2021
+      es: julio de 2021
+  service.17-applied-artificial-intelligence-for:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/ponencia_gil_2021.pdf">Presenter</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/ponencia_gil_2021.pdf">Ponente</a>
+    venue:
+      en: “Applied Artificial Intelligence for Sentiment Analysis of Online Reviews in Spanish”
+      es: “Inteligencia Artificial Aplicada al Análisis de Sentimientos de Reseñas Online en Español”
+    venue_sub:
+      en: Language Engineering Group (GIL), UNAM
+      es: Grupo de Ingeniería Lingüística (GIL), UNAM
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: May 14, 2021
+      es: 14 de mayo de 2021
+  vol.out-in-stem-ostem:
+    kicker:
+      en: Web Developer
+      es: Desarrollador Web
+    venue: out in STEM (oSTEM)
+    where:
+      en: Remote
+      es: Remoto
+    dates:
+      en: March 2025 – May 2026
+      es: marzo 2025 – mayo 2026
+    items:
+    - text:
+        en: Updated and maintained the oSTEM website.
+        es: Actualicé y mantuve el sitio web de oSTEM.
+  vol.plural-ibero-universidad-iberoamericana:
+    kicker:
+      en: Member
+      es: Miembro
+    venue: Plural Ibero, Universidad Iberoamericana
+    where:
+      en: Mexico City, Mexico
+      es: Ciudad de México, México
+    dates:
+      en: August 2017 – July 2018
+      es: agosto 2017 – julio 2018
+    items:
+    - text:
+        en: Helped organize, run, and moderate talks for the university's human diversity week, five days of events, funded by the university, on the particular struggles faced by the LGBT+ population.
+        es: 'Ayudé a organizar, conducir y moderar las charlas de la semana de la diversidad humana de la universidad: cinco días de eventos, financiados por la universidad, sobre las luchas particulares que enfrenta la población LGBT+.'
+    - text:
+        en: Organized and led a weekly queer theory reading group for members of the student association, proposing a reading for each session and moderating the discussion.
+        es: Organicé y dirigí un círculo semanal de lectura de teoría queer para integrantes de la asociación estudiantil, con una lectura propuesta para cada sesión y la moderación de la discusión.
+  resume-honors.01-the-state-of-nlp:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/acl_2023.pdf">Keynote speaker</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/acl_2023.pdf">Ponente principal (keynote)</a>
+    venue: “The State of NLP in Latin America”
+    venue_sub: Queer in AI Workshop @ ACL 2023
+    where:
+      en: Toronto, Canada
+      es: Toronto, Canadá
+    dates: '2023'
+  resume-honors.02-rest-mex-shared-task:
+    kicker:
+      en: <a href="https://juan-vasquez.com/files/certificates/iberlef_2021.pdf">First place</a>
+      es: <a href="https://juan-vasquez.com/files/certificates/iberlef_2021.pdf">Primer lugar</a>
+    venue: Rest-Mex Shared Task on Sentiment Analysis, IberLEF 2021
+    where:
+      en: Málaga, Spain
+      es: Málaga, España
+    dates: '2021'
+  resume-honors.04-queer-in-ai-workshop:
+    kicker:
+      en: Organizer and committee lead
+      es: Organizador y líder de comité
+    venue: Queer in AI Workshop @ NAACL <a href="https://juan-vasquez.com/files/certificates/naacl_2024.pdf">2024</a>, <a href="https://juan-vasquez.com/files/certificates/naacl_2025_attendance.pdf">2025</a>
+    dates: 2024 – 2025
+  resume-honors.05-homo-mex-shared-tasks:
+    kicker:
+      en: Organizer
+      es: Organizador
+    venue:
+      en: HOMO-MEX Shared Tasks at IberLEF
+      es: HOMO-MEX Shared Tasks en IberLEF
+    dates: 2022 – 2024
+  resume-honors.06-comia-2024:
+    kicker:
+      en: Program Committee member
+      es: Miembro del Comité de Programa
+    venue: <a href="https://juan-vasquez.com/files/certificates/comia_2024.pdf">COMIA 2024</a>
+    dates: '2024'
+  resume-honors.07-naacl-2024-lrec-coling:
+    kicker:
+      en: Reviewer
+      es: Revisor
+    venue: NAACL 2024 · LREC-COLING 2024, 2025 · MICAI <a href="https://juan-vasquez.com/files/certificates/micai_2022_reviewer.pdf">2022</a>, 2024
+    dates: 2022 – 2025
+  resume-honors.09-lxmls-2023-esslli-2023:
+    kicker:
+      en: Student
+      es: Estudiante
+    venue: <a href="https://juan-vasquez.com/files/certificates/lxmls_2023.pdf">LxMLS 2023</a> · ESSLLI 2023 · <a href="https://juan-vasquez.com/files/certificates/caltech_2022.pdf">Neurosymbolic Programming, Caltech 2022</a>
+    dates: 2022 – 2023
+  # conferences attended: listed only on the homepage, under "other work".
+  home.naacl-2025-attendance:
+    kicker: {en: Attending student, es: Estudiante asistente}
+    venue: 2025 Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL 2025)
+    where: {en: "Albuquerque, New Mexico, USA", es: "Albuquerque, Nuevo México, EE. UU."}
+    dates: {en: "April 29 – May 4, 2025", es: "29 de abril – 4 de mayo de 2025"}
+  home.naacl-2024-attendance:
+    kicker: {en: <a href="https://juan-vasquez.com/files/certificates/naacl_2024.pdf">Attending student</a>, es: <a href="https://juan-vasquez.com/files/certificates/naacl_2024.pdf">Estudiante asistente</a>}
+    venue: 2024 Annual Conference of the North American Chapter of the Association for Computational Linguistics (NAACL 2024)
+    where: {en: "Mexico City, Mexico", es: "Ciudad de México, México"}
+    dates: {en: "June 16 – 21, 2024", es: "16 – 21 de junio de 2024"}
+  home.acl-2023-attendance:
+    kicker: {en: <a href="https://juan-vasquez.com/files/certificates/acl_2023.pdf">Attending student</a>, es: <a href="https://juan-vasquez.com/files/certificates/acl_2023.pdf">Estudiante asistente</a>}
+    venue: 61st Annual Meeting of the Association for Computational Linguistics (ACL 2023)
+    where: {en: "Toronto, Canada", es: "Toronto, Canadá"}
+    dates: {en: "July 10 – 14, 2023", es: "10 – 14 de julio de 2023"}
+publications:
+  discovering-conceptual-metaphors-across-2026:
+    url: https://arxiv.org/abs/2608.06652
+    title: Discovering Conceptual Metaphors Across Topics and Media Types
+    authors:
+      en: Leto, Alexandria, Rohan Das, <b>Juan Vásquez</b>, Abram Handler, and Maria Leonor Pacheco.
+      es: Leto, Alexandria, Rohan Das, <b>Juan Vásquez</b>, Abram Handler y Maria Leonor Pacheco.
+    venue:
+      en: arXiv preprint 2608.06652. 2026.
+      es: Preprint en arXiv 2608.06652. 2026.
+    kind: preprint
+    short_authors: A. Leto, R. Das, <b>J. Vásquez</b>, A. Handler, M. L. Pacheco.
+    short_venue:
+      en: arXiv preprint (<a href="https://arxiv.org/abs/2608.06652">2608.06652</a>), 2026.
+      es: Preprint en arXiv (<a href="https://arxiv.org/abs/2608.06652">2608.06652</a>), 2026.
+  dehumanization-of-lgbtq-groups-2025:
+    url: https://aclanthology.org/2025.queerinai-main.3/
+    title: Dehumanization of LGBTQ+ Groups in Sexual Interactions with ChatGPT
+    authors:
+      en: Leto, Alexandria, <b>Juan Vásquez</b>, Alexis Palmer, and Maria Leonor Pacheco.
+      es: Leto, Alexandria, <b>Juan Vásquez</b>, Alexis Palmer y Maria Leonor Pacheco.
+    venue: Proceedings of the Queer in AI Workshop. 2025.
+    kind: peer
+  on-the-robustness-of-2024:
+    url: https://aclanthology.org/2024.americasnlp-1.19
+    title: On the Robustness of Neural Models for Full Sentence Transformation
+    authors:
+      en: Ginn, Michael, Ali Marashian, Bhargav Shandilya, Claire Post, Enora Rice, <b>Juan Vásquez</b>, Marie Mcgregor, Matthew Buchholz, Mans Hulden, and Alexis Palmer.
+      es: Ginn, Michael, Ali Marashian, Bhargav Shandilya, Claire Post, Enora Rice, <b>Juan Vásquez</b>, Marie Mcgregor, Matthew Buchholz, Mans Hulden y Alexis Palmer.
+    venue: Proceedings of the 4th Workshop on Natural Language Processing for Indigenous Languages of the Americas (AmericasNLP 2024), pp. 159–173. 2024.
+    kind: peer
+  overview-of-homo-mex-2024:
+    url: http://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/view/6626
+    title: 'Overview of HOMO-MEX at IberLEF 2024: Hate Speech Detection Towards the Mexican Spanish Speaking LGBT+ Population'
+    authors:
+      en: Gómez-Adorno, Helena, Gemma Bel-Enguix, Hiram Calvo, Sergio Ojeda-Trueba, Scott Thomas Andersen, <b>Juan Vásquez</b>, Tania Alcántara, Miguel Soto, and Cesar Macias.
+      es: Gómez-Adorno, Helena, Gemma Bel-Enguix, Hiram Calvo, Sergio Ojeda-Trueba, Scott Thomas Andersen, <b>Juan Vásquez</b>, Tania Alcántara, Miguel Soto y Cesar Macias.
+    venue: 'Procesamiento del Lenguaje Natural 73: 393–405. 2024.'
+    kind: peer
+  the-mexican-gayze-a-2024:
+    url: https://aclanthology.org/2024.woah-1.14/
+    title: 'The Mexican Gayze: A Computational Analysis of the Attitudes towards the LGBT+ Population in Mexico on Social Media Across a Decade'
+    authors:
+      en: Andersen, Scott, Sergio-Luis Ojeda-Trueba, <b>Juan Vásquez</b>, and Gemma Bel-Enguix.
+      es: Andersen, Scott, Sergio-Luis Ojeda-Trueba, <b>Juan Vásquez</b> y Gemma Bel-Enguix.
+    venue: Proceedings of the 8th Workshop on Online Abuse and Harms (WOAH 2024), pp. 178–200. 2024.
+    kind: peer
+  overview-of-homo-mex-2023:
+    url: http://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/view/6566
+    title: 'Overview of HOMO-MEX at IberLEF 2023: Hate Speech Detection in Online Messages Directed Towards the MEXican Spanish Speaking LGBTQ+ Population'
+    authors:
+      en: Bel-Enguix, Gemma, Helena Gómez-Adorno, Gerardo Sierra, <b>Juan Vásquez</b>, Scott Thomas Andersen, and Sergio Ojeda-Trueba.
+      es: Bel-Enguix, Gemma, Helena Gómez-Adorno, Gerardo Sierra, <b>Juan Vásquez</b>, Scott Thomas Andersen y Sergio Ojeda-Trueba.
+    venue: 'Procesamiento del Lenguaje Natural 71: 361–370. 2023.'
+    kind: peer
+  classifying-organized-criminal-violence-2023:
+    url: https://aclanthology.org/2023.case-1.1/
+    title: Classifying Organized Criminal Violence in Mexico using ML and LLMs
+    authors:
+      en: Osorio, Javier, and <b>Juan Vásquez</b>.
+      es: Osorio, Javier y <b>Juan Vásquez</b>.
+    venue: Proceedings of the 6th Workshop on Challenges and Applications of Automated Extraction of Socio-political Events from Text (CASE), RANLP, pp. 1–10. 2023.
+    kind: peer
+    short_authors: J. Osorio, <b>J. Vásquez</b>.
+    short_venue:
+      en: Workshop CASE, RANLP, 2023 (2 citations).
+      es: Workshop CASE, RANLP, 2023 (2 citas).
+  homo-mex-a-mexican-2023:
+    url: https://aclanthology.org/2023.woah-1.20/
+    title: 'HOMO-MEX: A Mexican Spanish Annotated Corpus for LGBT+phobia Detection on Twitter'
+    authors:
+      en: <b>Vásquez, Juan</b>, Scott Andersen, Gemma Bel-Enguix, Helena Gómez-Adorno, and Sergio-Luis Ojeda-Trueba.
+      es: <b>Vásquez, Juan</b>, Scott Andersen, Gemma Bel-Enguix, Helena Gómez-Adorno y Sergio-Luis Ojeda-Trueba.
+    venue: The 7th Workshop on Online Abuse and Harms (WOAH), ACL, pp. 202–214. 2023.
+    kind: peer
+    short_authors: <b>J. Vásquez</b>, S. Andersen, G. Bel-Enguix, H. Gómez-Adorno, S. Ojeda-Trueba.
+    short_venue:
+      en: Workshop on Online Abuse and Harms (WOAH), ACL, 2023 (31 citations).
+      es: Workshop on Online Abuse and Harms (WOAH), ACL, 2023 (31 citas).
+  overview-of-par-mex-2022:
+    url: http://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/view/6445
+    title: 'Overview of PAR-MEX at IberLEF 2022: Paraphrase Detection in Spanish Shared Task'
+    authors:
+      en: Bel-Enguix, Gemma, Gerardo Sierra, Helena Gómez-Adorno, Juan-Manuel Torres-Moreno, Jesus-German Ortiz-Barajas†, and <b>Juan Vásquez</b>†.
+      es: Bel-Enguix, Gemma, Gerardo Sierra, Helena Gómez-Adorno, Juan-Manuel Torres-Moreno, Jesus-German Ortiz-Barajas† y <b>Juan Vásquez</b>†.
+    venue:
+      en: 'Procesamiento del Lenguaje Natural 69: 255–263. 2022. († equal contribution)'
+      es: 'Procesamiento del Lenguaje Natural 69: 255–263. 2022. († contribución equitativa)'
+    kind: peer
+  la-felicidad-en-twitter-2022:
+    url: https://linguamatica.com/index.php/linguamatica/article/view/342/481
+    title: 'La #felicidad en Twitter: ¿qué representa realmente?'
+    authors:
+      en: Bel-Enguix, Gemma, Helena Gómez-Adorno, Karla Mendoza, Grigori Sidorov, and <b>Juan Vásquez</b>.
+      es: Bel-Enguix, Gemma, Helena Gómez-Adorno, Karla Mendoza, Grigori Sidorov y <b>Juan Vásquez</b>.
+    venue:
+      en: 'Linguamática 14, no. 1: 3–15. 2022.'
+      es: 'Linguamática 14, núm. 1: 3–15. 2022.'
+    kind: peer
+  heterocorpus-a-corpus-for-2022:
+    url: https://aclanthology.org/2022.gebnlp-1.23/
+    title: 'HeteroCorpus: A Corpus for Heteronormative Language Detection'
+    authors:
+      en: <b>Vásquez, Juan</b>, Gemma Bel-Enguix, Scott Thomas Andersen, and Sergio-Luis Ojeda-Trueba.
+      es: <b>Vásquez, Juan</b>, Gemma Bel-Enguix, Scott Thomas Andersen y Sergio-Luis Ojeda-Trueba.
+    venue: Proceedings of the 4th Workshop on Gender Bias in Natural Language Processing (GeBNLP), NAACL, pp. 225–234. 2022.
+    kind: peer
+    short_authors: <b>J. Vásquez</b>, G. Bel-Enguix, S. Andersen, S. Ojeda-Trueba.
+    short_venue:
+      en: <a href="https://juan-vasquez.com/files/certificates/naacl_2022.pdf">Workshop on Gender Bias in NLP (GeBNLP), NAACL, 2022</a> (17 citations).
+      es: <a href="https://juan-vasquez.com/files/certificates/naacl_2022.pdf">Workshop on Gender Bias in NLP (GeBNLP), NAACL, 2022</a> (17 citas).
+  bert-based-approach-for-2021:
+    url: http://ceur-ws.org/Vol-2943/restmex_paper6.pdf
+    title: Bert-based Approach for Sentiment Analysis of Spanish Reviews from TripAdvisor
+    authors:
+      en: <b>Vásquez, Juan</b>, Helena Gómez-Adorno, and Gemma Bel-Enguix.
+      es: <b>Vásquez, Juan</b>, Helena Gómez-Adorno y Gemma Bel-Enguix.
+    venue: IberLEF, SEPLN, pp. 165–170. 2021.
+    kind: peer
+    short_authors: <b>J. Vásquez</b>, H. Gómez-Adorno, G. Bel-Enguix.
+    short_venue:
+      en: IberLEF, SEPLN, 2021 (22 citations).
+      es: IberLEF, SEPLN, 2021 (22 citas).
+skills:
+  programming-and-data:
+    title:
+      en: Programming and Data
+      es: Programación y Datos
+    items:
+    - Python
+    - SQL
+    - PySpark
+    - TypeScript (Node.js)
+    - Pandas
+    - Polars
+    - NumPy
+    - Bash
+  machine-learning-and-modeling:
+    title:
+      en: Machine Learning and Modeling
+      es: Aprendizaje de Máquina y Modelado
+    items:
+    - PyTorch
+    - scikit-learn
+    - HuggingFace Transformers
+    - PyTorch Geometric
+    - SentenceTransformers
+    - spaCy
+    - en: Predictive models
+      es: Modelos predictivos
+    - en: Classification
+      es: Clasificación
+    - en: Graph neural networks (GNNs)
+      es: Redes neuronales de grafos (GNN)
+  llms-and-neurosymbolic-systems:
+    title:
+      en: LLMs and Neurosymbolic Systems
+      es: LLM y Sistemas Neurosimbólicos
+    items:
+    - en: Structured generation (outputs validated against JSON schemas, deterministic rules and verifiers around the LLM)
+      es: Generación estructurada (salidas validadas contra esquemas JSON, reglas y verificadores determinísticos alrededor del LLM)
+    - RAG
+    - Embeddings
+    - en: Vector search (FAISS)
+      es: Búsqueda vectorial (FAISS)
+    - en: LLM-based agents (Llama 3.3, Pydantic AI, Ollama)
+      es: Agentes basados en LLM (Llama 3.3, Pydantic AI, Ollama)
+    - en: Claude API
+      es: API de Claude
+    - en: LLM evaluation (<i>LLM-as-judge</i>, reference exemplars)
+      es: Evaluación de LLM (<i>LLM-as-judge</i>, ejemplares de referencia)
+  statistics-and-experimentation:
+    title:
+      en: Statistics and Experimentation
+      es: Estadística y Experimentación
+    items:
+    - en: Experimental and sampling design (sample size, stratification, statistical power)
+      es: Diseño experimental y muestral (tamaño de muestra, estratificación, poder estadístico)
+    - en: Model validation (macro F1, ablations, error analysis)
+      es: Validación de modelos (macro F1, ablaciones, análisis de errores)
+    - en: Production run auditing (survivorship bias, segmentation by version)
+      es: Auditoría de corridas en producción (sesgo de supervivencia, segmentación por versión)
+  mlops:
+    title: MLOps
+    items:
+    - MLflow (tracking, Model Registry)
+    - Weights & Biases
+    - Docker
+    - Terraform
+    - GitHub Actions
+    - Airflow
+    - Kubeflow Pipelines
+    - vLLM
+    - FastAPI
+    - Databricks (Delta Lake, Unity Catalog, Workflows, Feature Store)
+  languages:
+    title:
+      en: Languages
+      es: Idiomas
+    items:
+    - en: Spanish (native)
+      es: Español (nativo)
+    - en: English (fluent; three years of doctoral study in the United States)
+      es: Inglés (fluido; tres años de doctorado en Estados Unidos)
+    - en: French (intermediate)
+      es: Francés (intermedio)
+  databricks:
+    title: Databricks
+    items:
+    - Notebooks
+    - en: Clusters
+      es: Clústeres
+    - Delta Lake
+    - Unity Catalog
+    - Workflows
+    - MLflow
+    - Databricks SQL
+    - Feature Store
+  mlops-resume:
+    title: MLOps
+    items:
+    - MLflow (tracking, Model Registry)
+    - Weights & Biases
+    - Docker
+    - Terraform
+    - GitHub Actions
+    - Airflow
+    - Kubeflow Pipelines
+    - vLLM
+    - FastAPI
+    - en: Batch, online, and streaming inference
+      es: Inferencia por lotes, en línea y streaming
+    - en: Production monitoring
+      es: Monitoreo en producción
+    - en: Visual regression
+      es: Regresión visual
+  leadership-and-business:
+    title:
+      en: Leadership and Business
+      es: Liderazgo y Negocio
+    items:
+    - en: Technical team leadership (up to 10 people)
+      es: Liderazgo técnico de equipos (hasta 10 personas)
+    - en: Mentoring
+      es: Mentoría
+    - en: Technical and commercial proposals
+      es: Propuestas técnico-económicas
+    - en: Communication with non-technical audiences and domain specialists
+      es: Comunicación con audiencias no técnicas y especialistas de dominio

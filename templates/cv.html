@@ -1,0 +1,122 @@
+{#- one template for the four cv pages (résumé and academic cv, english and spanish). -#}
+{#- text comes from data/cv.yaml; t() picks the page's language. -#}
+{%- macro head_spans(e, job=False) -%}
+<span class="what"><span class="kicker">{{ t(e.kicker) }}</span><span class="venue{% if job %} venue-job{% endif %}">{{ t(e.venue) }}</span>
+{%- if e.venue_sub %}<span class="venue-sub">{{ t(e.venue_sub) }}</span>{% endif %}
+{%- if e.where %}<span class="where">{{ t(e.where) }}</span>{% endif %}</span><span class="dates">{{ t(e.dates) }}</span>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ t(doc.title) }}</title>
+  <meta name="description" content="{{ t(doc.description) }}" />
+  <link rel="canonical" href="{{ site }}/{{ paths[name][lang] }}" />
+  <link rel="alternate" hreflang="en" href="{{ site }}/{{ paths[name].en }}" />
+  <link rel="alternate" hreflang="es" href="{{ site }}/{{ paths[name].es }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site }}/{{ paths[name].en }}" />
+{% include "social.html" %}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍉</text></svg>">
+  <link rel="stylesheet" href="{{ root }}styles/cv.css" />
+{%- if name == "academic" %}
+  <style media="print">
+    /* the academic cv runs to several pages, so its pdf carries a dated page count. */
+    @page {
+      margin: 0.5in 0.52in 0.6in;
+      @bottom-center { content: "{{ t(ui.last_updated) }}: {{ updated_long }} · " counter(page) " {{ t(ui.of) }} " counter(pages); font-family: "Geist Mono", monospace; font-size: 7.5pt; color: #777; }
+    }
+  </style>
+{%- endif %}
+  <script src="{{ root }}scripts/analytics.js"></script>
+</head>
+<body class="cv-{{ name }}">
+
+<header class="cv-bar">
+  <a href="{{ root }}{{ paths.home[lang] }}" class="cv-home">← juan-vasquez.com</a>
+  <nav aria-label="{{ t(ui.documents) }}">
+    <a href="{{ root }}{{ paths.resume[lang] }}"{% if name == "resume" %} aria-current="page"{% endif %}>résumé</a>
+    <a href="{{ root }}{{ paths.academic[lang] }}"{% if name == "academic" %} aria-current="page"{% endif %}>{{ t(ui.academic_cv) }}</a>
+    <span class="cv-lang"><a href="{{ root }}{{ paths[name].en }}" hreflang="en" lang="en" data-set-language="en"{% if lang == "en" %} aria-current="page"{% endif %}>EN</a> / <a href="{{ root }}{{ paths[name].es }}" hreflang="es" lang="es" data-set-language="es"{% if lang == "es" %} aria-current="page"{% endif %}>ES</a></span>
+    <a class="cv-pdf" href="{{ root }}files/cv/{{ pdfs[name][lang] }}">{{ t(ui.download_pdf) }}</a>
+  </nav>
+</header>
+
+<main>
+<header class="cv-head">
+<div class="who">
+<h1>{{ person.name }}</h1>
+<p class="role">{{ t(doc.role) }}</p>
+{%- if doc.interests %}
+<p class="interests">{{ t(doc.interests) }}</p>
+{%- endif %}
+</div>
+<dl class="reach">
+{%- for label, value in doc.reach %}
+<div><dt>{{ t(label) }}</dt><dd>{{ reach(value) }}</dd></div>
+{%- endfor %}
+</dl>
+</header>
+
+<nav class="cv-toc" aria-label="{{ t(ui.sections) }}">
+{%- for id, label in doc.toc %}
+  <a href="#{{ id }}">{{ t(label) }}</a>
+{%- endfor %}
+</nav>
+{% for sec in doc.sections %}
+<section id="{{ sec.id }}"{% if sec.class %} class="{{ sec.class }}"{% endif %}>
+<h2>{{ t(sec.title) }}</h2>
+{%- for b in sec.blocks %}
+{%- if b.h3 %}
+<h3>{{ t(b.h3) }}</h3>
+{%- elif b.p %}
+<p>{{ t(b.p) }}</p>
+{%- elif b.entry %}{% set e = entry(b.entry) %}
+<div class="entry">{{ head_spans(e) }}</div>
+{%- elif b.job %}{% set e = entry(b.job) %}
+<div class="job">
+  <div class="job-head">{{ head_spans(e, job=True) }}</div>
+  {%- if e.facts %}
+  <dl class="facts">{% for term, value in e.facts %}<dt>{{ t(term) }}</dt><dd>{{ t(value) }}</dd>{% endfor %}</dl>
+  {%- endif %}
+  {%- if e["items"] %}
+  <ul>
+    {%- for it in e["items"] %}
+    {%- if it.title %}
+    <li><b>{{ t(it.title) }}</b>
+      <div class="detail"><ul class="points">
+        {%- for point in it.points %}
+        <li>{{ t(point) }}</li>
+        {%- endfor %}
+      </ul></div>
+    </li>
+    {%- else %}
+    <li>{{ t(it.text) }}</li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>
+{%- elif b.pubs %}
+<ol class="pubs"{% if b.start %} start="{{ b.start }}"{% endif %}>
+  {%- for key in b.pubs %}{% set p = pub(key) %}
+  <li><a class="pub-title" href="{{ p.url }}">{{ t(p.title) }}</a> <span class="pub-authors">{{ t(p.short_authors if name == "resume" else p.authors) }}</span> <span class="pub-venue">{{ t(p.short_venue if name == "resume" else p.venue) }}</span></li>
+  {%- endfor %}
+</ol>
+{%- elif b.skill %}{% set s = skills[b.skill] %}
+<div class="skill-row"><b>{{ t(s.title) }}</b><ul class="points">{% for item in s["items"] %}<li>{{ t(item) }}</li>{% endfor %}</ul></div>
+{%- endif %}
+{%- endfor %}
+</section>
+{% endfor %}
+</main>
+
+<footer class="cv-footer">
+  <span>{{ t(ui.last_updated) }}: {{ updated_long }}</span>
+  <a href="#" id="analytics-preferences" hidden>{{ t(ui.cookie_preferences) }}</a>
+  <p class="cv-privacy">{{ t(ui.privacy) }}</p>
+</footer>
+
+<script src="{{ root }}scripts/cv.js"></script>
+</body>
+</html>

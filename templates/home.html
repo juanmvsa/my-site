@@ -1,0 +1,192 @@
+{#- the homepage, rendered once per language: / (english) and /es/ (spanish). -#}
+{#- prose comes from data/home.yaml; publications, teaching and other work from data/cv.yaml. -#}
+{%- set L = home.labels -%}
+{%- set other = "es" if lang == "en" else "en" -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ person.name }}</title>
+  <meta name="description" content="{{ t(og.description) }}" />
+  <link rel="canonical" href="{{ site }}/{{ paths.home[lang] }}" />
+  <link rel="alternate" hreflang="en" href="{{ site }}/{{ paths.home.en }}" />
+  <link rel="alternate" hreflang="es" href="{{ site }}/{{ paths.home.es }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site }}/{{ paths.home.en }}" />
+{% include "social.html" %}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍉</text></svg>">
+  <link rel="stylesheet" href="{{ root }}styles/reset.css" />
+  <link rel="stylesheet" href="{{ root }}styles/index.css" />
+  <script>
+    // links from before /es/ existed ask for a language with ?lang=; on the english page a visitor
+    // arriving from elsewhere who picked spanish before gets it again. the language links save the
+    // choice, so following one never bounces back, and a shared /es/ link is always respected.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("language"); } catch (e) {}
+      var asked = new URLSearchParams(location.search).get("lang");
+      var fromElsewhere = !document.referrer.startsWith(location.origin);
+      var want = asked === "es" || asked === "en" ? asked : ("{{ lang }}" === "en" && fromElsewhere ? saved : null);
+      if (want && want !== "{{ lang }}") {
+        location.replace("{{ root }}{{ paths.home[other] }}" + location.hash);
+      }
+      document.addEventListener("click", function (event) {
+        var link = event.target.closest("[data-set-language]");
+        if (!link) return;
+        try { localStorage.setItem("language", link.getAttribute("data-set-language")); } catch (e) {}
+      });
+    })();
+  </script>
+  <script src="{{ root }}scripts/analytics.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{ t(L.skip) }}</a>
+
+<header class="site-header">
+  <div class="site-header__main">
+    <h1 class="title">{{ person.name }}</h1>
+    <ul class="site-header__docs">
+      <li><a href="{{ root }}{{ paths.academic[lang] }}">{{ t(ui.academic_cv) }}</a> <span class="stamp">{{ cv_stamps.academic }}</span></li>
+      <li><a href="{{ root }}{{ paths.resume[lang] }}">résumé</a> <span class="stamp">{{ cv_stamps.resume }}</span></li>
+    </ul>
+  </div>
+  <div class="site-header__meta">
+    <p><strong class="label">{{ t(L.updated) }}</strong> <time datetime="{{ updated_iso }}">{{ updated_stamp }}</time></p>
+    <p><a href="{{ root }}{{ paths.home[other] }}" hreflang="{{ other }}" lang="{{ other }}" data-set-language="{{ other }}" title="{{ t(L.switch_language) }}">{{ other | upper }}</a></p>
+  </div>
+</header>
+
+<nav id="TOC" aria-labelledby="toc-title">
+<h2 id="toc-title">{{ t(L.contents) }}</h2>
+<ul>
+  <li><a href="#intro">{{ t(L.intro) }}</a></li>
+  <li><a href="#contact">{{ t(L.contact) }}</a></li>
+  <li><a href="#acpublications">{{ t(L.publications) }}</a></li>
+  <li><a href="#teaching">{{ t(L.teaching) }}</a></li>
+  <li><a href="#other-work">{{ t(L.other_work) }}</a></li>
+  <li><a href="#extra">{{ L.extra }}</a></li>
+</ul>
+</nav>
+
+<main id="main">
+<hr>
+
+<section aria-labelledby="intro">
+<h2 id="intro">{{ t(L.intro) }}</h2>
+{%- for paragraph in home.intro %}
+<p>{{ t(paragraph) }}</p>
+{%- endfor %}
+</section>
+
+<hr>
+
+<section aria-labelledby="contact">
+<h2 id="contact">{{ t(L.contact) }}</h2>
+<p>{{ t(home.contact.email) | replace("{email}", person.email | replace("@", t(home.contact.at))) }}</p>
+<p>{{ t(home.contact.socials) }}</p>
+<p>{% for label, url in home.contact.links %}<a href="{{ url }}">{{ label }}</a>{% if not loop.last %} ┃ {% endif %}{% endfor %}</p>
+</section>
+
+<hr>
+
+<section aria-labelledby="acpublications">
+<h2 id="acpublications">{{ t(L.publications) }}</h2>
+<div class="tree">
+<p><strong>{{ t(L.my_publications) }}</strong></p>
+<ul>
+{%- for year, keys in publications_by_year %}
+  <li>{{ year }}
+    <ul>
+    {%- for key in keys %}{% set p = pub(key) %}
+      <li><a href="{{ p.url }}">{{ t(p.title) }}</a></li>
+    {%- endfor %}
+    </ul>
+  </li>
+{%- endfor %}
+</ul>
+</div>
+</section>
+
+<hr>
+
+<section aria-labelledby="teaching">
+<h2 id="teaching">{{ t(L.teaching) }}</h2>
+<table class="teaching-table">
+<thead>
+  <tr>
+    <th scope="col">{{ t(L.course) }}</th>
+    <th scope="col">{{ t(L.place) }}</th>
+    <th scope="col">{{ t(L.period) }}</th>
+    <th scope="col">{{ t(L.role) }}</th>
+  </tr>
+</thead>
+<tbody>
+{%- for year, keys in teaching_by_year %}
+  <tr class="year-row"><th colspan="4" scope="rowgroup">{{ year }}</th></tr>
+  {%- for key in keys %}{% set e = entry(key) %}
+  <tr>
+    <td>{{ t(e.venue) }}</td>
+    <td>{{ t(e.venue_sub) }}</td>
+    <td>{{ period(t(e.dates)) }}</td>
+    <td>{{ t(e.kicker) }}</td>
+  </tr>
+  {%- endfor %}
+{%- endfor %}
+</tbody>
+</table>
+</section>
+
+<hr>
+
+<section aria-labelledby="other-work">
+<h2 id="other-work">{{ t(L.other_work) }}</h2>
+{%- for year, keys in other_work_by_year %}
+<dl>
+  <dt>{{ year }}</dt>
+  {%- for key in keys %}{% set e = entry(key) %}
+  <dd>→ <strong>{{ t(e.kicker) }}</strong> | {{ t(e.venue) }}{% if e.venue_sub %}, {{ t(e.venue_sub) }}{% endif %}{% if e.where %} | {{ t(e.where) }}{% endif %} | {{ t(e.dates) }}</dd>
+  {%- endfor %}
+</dl>
+{%- endfor %}
+</section>
+
+<hr>
+
+<section aria-labelledby="extra">
+<h2 id="extra">{{ L.extra }}</h2>
+
+<h3 id="researchers">{{ t(home.researchers.title) }}</h3>
+<p>{{ t(home.researchers.intro) }}</p>
+{%- for area in home.researchers.areas %}
+<h4>→ {{ t(area.title) }}</h4>
+<ul>
+  {%- for name, url in area.people %}
+  <li><a href="{{ url }}">{{ name }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+
+<hr>
+
+<h3 id="cool-software">{{ t(home.software.title) }}</h3>
+<p>{{ t(home.software.intro) }}</p>
+{%- for group in home.software.groups %}
+<h4>→ {{ t(group.title) }}</h4>
+<ul>
+  {%- for tool in group.tools %}
+  <li><a href="{{ tool.url }}">{{ tool.name }}</a> - {{ t(tool.text) }}</li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+</section>
+</main>
+
+<hr>
+
+<footer class="site-footer">
+<p>{{ t(home.footer.fork) }}</p>
+<p class="privacy">{{ t(ui.privacy) }}</p>
+<p><a href="#" id="analytics-preferences" hidden>{{ t(ui.cookie_preferences) }}</a></p>
+</footer>
+</body>
+</html>

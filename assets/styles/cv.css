@@ -114,7 +114,7 @@ h1 {
 
 .reach { margin: 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.6; }
 .reach div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 8px; }
-.reach dt { font: 13px/1.9 var(--mono); color: var(--faint); }
+.reach dt { font: 13px/1.9 var(--mono); color: var(--muted); }
 .reach dd { margin: 0; overflow-wrap: anywhere; }
 
 /* section menu: stays in reach while scrolling, scrolls sideways when it does not fit. */
@@ -209,7 +209,7 @@ section > h3:first-of-type { margin-top: 0; }
 .job ul, section > ul { margin: 14px 0 0; padding-left: 1.15em; }
 section > ul { margin-top: 0; }
 .job li, section > ul li { margin-bottom: 12px; }
-.job li::marker, section > ul li::marker { color: var(--faint); }
+.job li::marker, section > ul li::marker { color: var(--muted); }
 li b { font-weight: 600; color: var(--strong); }
 
 /* publications: bracketed numbers hang to the left, his name in bold. */
@@ -242,6 +242,7 @@ ol.pubs b { color: var(--strong); }
   font: 13px var(--mono);
   color: var(--muted);
 }
+.cv-privacy { flex-basis: 100%; font: 12px/1.5 var(--sans); color: var(--muted); }
 
 /* lists, on screen: each achievement's lead-in sits on its own line as a small heading,
    the detail beneath it, marked by a small dim dot. the pdf keeps run-in lead-ins
@@ -362,7 +363,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
 @media screen {
   .job-head .what { grid-column: 1; grid-row: 1; display: block; }
   .job-head .dates { padding-top: 1px; }
-  .kicker { display: block; margin-bottom: 4px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .kicker { display: block; margin-bottom: 4px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .kicker a { color: inherit; }
   .venue { display: block; font-size: 17px; font-weight: 550; line-height: 1.45; letter-spacing: -0.005em; color: var(--strong); }
   .venue a { color: inherit; }
@@ -399,7 +400,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
 
   /* education notes as labeled facts, set off by a hairline from the place line. */
   dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 16px; row-gap: 6px; margin: 12px 0 0; padding: 2px 0 2px 14px; border-left: 1px solid var(--rule); }
-  dl.facts dt { padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  dl.facts dt { padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   dl.facts dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
 
   /* skills: each subsection is a label and a dotted list of items, set in columns. */
@@ -416,7 +417,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   /* header contact list: compact, labels in the same mono caps as the rest. */
   .reach { gap: 2px; font-size: 14.5px; line-height: 1.55; }
   .reach div { grid-template-columns: 4.75rem minmax(0, 1fr); gap: 10px; align-items: baseline; }
-  .reach dt { font: 400 11px/1.9 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .reach dt { font: 400 11px/1.9 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .reach dd { color: var(--ink); }
   .reach a { text-underline-offset: 3px; text-decoration-color: var(--rule); }
 }
@@ -500,7 +501,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .job > ul:has(> li > b:first-child) { display: grid; row-gap: 14px; margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 1px solid var(--rule); }
   .job > ul > li:has(> b:first-child) { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 0; border: 0; }
   .job > ul > li:has(> b:first-child)::before { display: none; }
-  .job li > b:first-child { display: block; margin: 0; padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .job li > b:first-child { display: block; margin: 0; padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .job li .detail ul.points { display: grid; row-gap: 6px; }
   .job li .detail ul.points li { position: relative; padding: 0 0 0 16px; margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
   .job li .detail ul.points li::before { content: ""; display: block; position: absolute; left: 2px; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); opacity: 0.8; }
@@ -514,7 +515,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .skills .skill-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 4px 0 4px 14px; border-top: 0; border-left: 1px solid var(--rule); }
   .skills .skill-row:first-of-type { padding-top: 2px; }
   .skills .skill-row + .skill-row { padding-top: 10px; }
-  .skills .skill-row > b { margin: 0; padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .skills .skill-row > b { margin: 0; padding-top: 3px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .skills ul.points { display: block; columns: 2; column-gap: 28px; }
   .skills ul.points li { display: block; position: relative; padding: 0 0 0 16px; margin: 0 0 4px; break-inside: avoid; font-size: 15px; line-height: 1.55; color: var(--ink); }
   .skills ul.points li::before { content: ""; display: block; position: absolute; left: 2px; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); opacity: 0.8; }
@@ -580,7 +581,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
 
   /* items in print keep the compact run-in look: label, then name and place on one line,
      an achievement's points run together as a paragraph, skills as comma lists. */
-  .kicker { display: block; font: 400 7pt/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
+  .kicker { display: block; font: 400 7pt/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   .kicker a { color: inherit; text-decoration: none; }
   .venue { display: inline; font-weight: 600; color: var(--strong); }
   .venue.venue-job { font-size: 10.6pt; }
@@ -590,7 +591,7 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .detail ul.points li + li::before { content: " "; }
   .job li > b:first-child::after { content: "."; }
   dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8pt; margin: 2pt 0 0; font-size: 9pt; }
-  dl.facts dt { font: 400 7pt/1.9 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
+  dl.facts dt { font: 400 7pt/1.9 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   dl.facts dd { margin: 0; }
   .skills .skill-row { margin-bottom: 3pt; break-inside: avoid-page; }
   .skills .skill-row > b, .skills ul.points, .skills ul.points li { display: inline; margin: 0; padding: 0; }

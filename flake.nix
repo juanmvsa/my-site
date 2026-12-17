@@ -25,7 +25,7 @@
           default = pkgs.mkShell {
             packages = [
               pkgs.live-server
-              pkgs.pandoc
+              pkgs.uv
             ];
           };
         }

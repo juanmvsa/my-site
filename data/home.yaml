@@ -1,0 +1,216 @@
+# the homepage's own text (templates/home.html). publications, teaching and other work are not here:
+# they come from data/cv.yaml, so the homepage and the cvs always agree.
+
+labels:
+  updated: {en: Updated, es: Actualizado}
+  contents: {en: Contents, es: Contenidos}
+  intro: {en: intro, es: intro}
+  contact: {en: contact, es: contacto}
+  publications: {en: academic publications, es: publicaciones académicas}
+  my_publications: {en: /my_publications/, es: /mis_publicaciones/}
+  teaching: {en: teaching, es: docencia}
+  other_work: {en: other work, es: otro trabajo}
+  extra: "?"
+  course: {en: Course, es: Curso}
+  place: {en: Place, es: Lugar}
+  period: {en: Period, es: Periodo}
+  role: {en: Role, es: Rol}
+  skip: {en: skip to content, es: saltar al contenido}
+  switch_language: {en: Leer en español, es: Read in English}
+
+intro:
+  - en: i am Juan Vásquez (he/him), a Ph.D. student in Computer Science at the University of Colorado Boulder.
+    es: soy Juan Vásquez (él), estudiante de doctorado en Ciencias de la Computación en la Universidad de Colorado Boulder.
+  - en: my specialization is in Natural Language Processing (NLP), and i am currently working on conversational analysis following <a href="https://tisjune.github.io/">Dr. Justine Zhang</a>'s work.
+    es: mi área de especialización es Procesamiento del Lenguaje Natural (PLN) y actualmente trabajo en análisis conversacional siguiendo el trabajo de la <a href="https://tisjune.github.io/">Dra. Justine Zhang</a>.
+  - en: during my master's (in AI), i worked on heteronormative language detection, and hate-speech detection in Mexican Spanish under the supervision of <a href="https://scholar.google.com/citations?user=RXWYz10AAAAJ&amp;hl=en">Dr. Gemma Bel Enguix</a> and <a href="https://www.fciencias.unam.mx/directorio/34006">Dr. Karla Ramírez Pulido</a>.
+    es: durante mi maestría (en Ciencias de la Computación con especialización en Inteligencia Artificial), trabajé en detección automática de lenguaje heteronormativo y discursos de odio en español mexicano bajo la supervisión de las doctoras <a href="https://scholar.google.com/citations?user=RXWYz10AAAAJ&amp;hl=es">Gemma Bel Enguix</a> y <a href="https://www.fciencias.unam.mx/directorio/34006">Karla Ramírez Pulido</a>.
+  - en: in my free time i enjoy playing j-rpgs, watching films, and reading contemporary latin-american literature.
+    es: en mi tiempo libre me gusta jugar j-rpgs, ver cine y leer literatura latinoamericana contemporánea.
+
+contact:
+  # {email} is replaced with the address in data/site.yaml, written with [at] against scrapers.
+  email:
+    en: you can contact me via email at {email}
+    es: puedes contactarme por correo electrónico en {email}
+  at: {en: "[at]", es: "[arroba]"}
+  socials:
+    en: "also, you can find my socials here:"
+    es: "también puedes encontrar mis redes sociales aquí:"
+  links:
+    - ["LinkedIn", "https://www.linkedin.com/in/juanmvs"]
+    - ["GitHub", "https://github.com/juanmvsa"]
+    - ["Google Scholar", "https://scholar.google.com/citations?user=IoQWQakAAAAJ&amp;hl=en"]
+
+# entries of data/cv.yaml listed under "other work", newest first; they are grouped by year.
+other_work:
+  - home.naacl-2025-attendance
+  - service.01-queer-in-ai-workshop
+  - service.02-52nd-acm-sigplan-symposium
+  - service.03-14th-out-in-stem
+  - home.naacl-2024-attendance
+  - service.04-queer-in-ai-workshop
+  - service.09-xvi-mexican-congress-of
+  - schools.00-34th-european-summer-school
+  - schools.01-13th-lisbon-machine-learning
+  - home.acl-2023-attendance
+  - service.12-the-state-of-nlp
+  - service.13-hate-speech-detection-using
+  - service.14-heterocorpus-detecci-n-y
+  - service.15-heterocorpus-a-corpus-for
+  - schools.02-neurosymbolic-programming-summer-school
+  - service.16-rest-mex-shared-task
+  - service.17-applied-artificial-intelligence-for
+
+researchers:
+  title: {en: RESEARCHERS, es: INVESTIGADORXS}
+  intro:
+    en: these are some researchers whose work I follow closely, and that I find very cool/interesting. check out their work if you want to learn more about various areas in Computer Science :)
+    es: estxs son algunxs investigadorxs cuyo trabajo sigo de cerca y que encuentro muy interesante. checa su trabajo si quieres aprender más sobre varias áreas en Ciencias de la Computación :)
+  areas:
+    - title: {en: computational analysis of conversations, es: análisis computacional de conversaciones}
+      people:
+        - ["Cristian Danescu-Niculescu-Mizil", "https://www.cs.cornell.edu/~cristian/"]
+        - ["Justine Zhang", "https://tisjune.github.io/"]
+    - title: {en: computational social science, es: ciencias sociales computacionales}
+      people:
+        - ["Anna Lauren Hoffman", "https://www.annaeveryday.com/"]
+        - ["Dallas Card", "https://dallascard.github.io/"]
+        - ["David Jurgens", "https://jurgens.people.si.umich.edu/"]
+        - ["David Mimno", "https://mimno.infosci.cornell.edu/"]
+        - ["Debora Nozza", "https://www.deboranozza.com/"]
+        - ["Emilio Zagheni", "https://www.zagheni.net/index.html"]
+        - ["Ines Rehbein", "https://www.uni-mannheim.de/dws/people/researchers/postdoctoral-research-fellows/dr-ines-rehbein"]
+        - ["Javier Osorio", "https://www.javierosorio.net/"]
+        - ["Jan Elfes", "https://www.janelfes.net"]
+        - ["Jevan Hutson", "https://scholar.google.com/citations?user=UXkjxfwAAAAJ&amp;hl=en"]
+        - ["Julia Mendelsohn", "https://juliamendelsohn.github.io/"]
+        - ["Lillian Lee", "https://www.cs.cornell.edu/home/llee/"]
+        - ["Tim Althoff", "https://homes.cs.washington.edu/~althoff/"]
+    - title: {en: "data & tech protection, governance and privacy", es: "protección de datos y tecnología, gobernanza y privacidad"}
+      people:
+        - ["Asia Biega", "https://asiabiega.github.io/#group"]
+    - title: {en: deepfakes & llm-generated content detection, es: deepfakes y detección de contenido generado por LLM}
+      people:
+        - ["Adaku Uchendu", "https://adauchendu.github.io/"]
+        - ["Maty(as) Bohacek", "https://www.matyasbohacek.com/"]
+    - title: {en: ethics in ai & nlp, es: ética en IA y PLN}
+      people:
+        - ["Arjun Subramonian", "https://arjunsubramonian.github.io/"]
+        - ["Aylin Caliskan", "https://faculty.washington.edu/aylin/"]
+        - ["Antonis Maronikolakis", "https://antmarakis.github.io/"]
+        - ["Casey Fiesler", "https://caseyfiesler.com/"]
+        - ["William Agnew", "https://sites.google.com/view/williamagnew?usp=sharing"]
+        - ["Yixin Zou (邹熠欣)", "https://yixinzou.github.io/"]
+    - title: {en: formal languages & neural networks, es: lenguajes formales y redes neuronales}
+      people:
+        - ["Anej Svete", "https://anejsvete.github.io/"]
+        - ["Lachlan McPheat", "https://lmcpheat.github.io/CV/"]
+        - ["Lena Strobl", "https://sleynas.com/"]
+        - ["Mehrnoosh Sadrzadeh", "https://profiles.ucl.ac.uk/72648-mehrnoosh-sadrzadeh"]
+        - ["William Merrill", "https://lambdaviking.com/"]
+    - title: {en: formal semantics / semantic representations, es: semántica formal / representaciones semánticas}
+      people:
+        - ["Patrick D. Elliott", "https://www.patrickdelliott.com/"]
+        - ["Stergios Chatzikyriakidis", "https://www.stergioschatzikyriakidis.com/"]
+        - ["Shira Wein", "https://shirawein.github.io/"]
+        - ["Zacchary Sadeddine", "https://aclanthology.org/people/z/zacchary-sadeddine/"]
+        - ["Zhaohui Luo", "https://www.cs.rhul.ac.uk/~zhaohui/"]
+    - title: {en: grounded language acquisition, es: adquisición de lenguaje fundamentado}
+      people:
+        - ["Cynthia Matuszek", "https://userpages.cs.umbc.edu/cmat/"]
+    - title: {en: linguistics / computational linguistics, es: lingüística / lingüística computacional}
+      people:
+        - ["Alexis Palmer", "https://alexispalmer.github.io/"]
+        - ["Chase Wesley Raymond", "https://www.chasewesleyraymond.com/"]
+        - ["Gemma Bel Enguix", "https://scholar.google.com/citations?user=RXWYz10AAAAJ&amp;hl=es"]
+        - ["Helena Gómez Adorno", "https://helenagomez-adorno.github.io/"]
+        - ["Maria Ryskina", "https://ryskina.github.io/"]
+        - ["Tal Linzen", "https://tallinzen.net/"]
+    - title: {en: "llm design, evaluation & analysis", es: "diseño, evaluación y análisis de LLM"}
+      people:
+        - ["Diyi Yang", "https://cs.stanford.edu/~diyiy/"]
+        - ["Luca Soldaini", "https://soldaini.net/"]
+        - ["Vincent Abbott", "https://www.vtabbott.io/"]
+        - ["Yejin Choi", "https://homes.cs.washington.edu/~yejin/"]
+    - title: {en: llm fairness & debiasing, es: equidad de LLM y eliminación de sesgos}
+      people:
+        - ["Katy Felkner", "https://katyfelkner.com/"]
+    - title: {en: logic / theorem proving, es: lógica / demostración de teoremas}
+      people:
+        - ["Christoph Weidenbach", "https://www.mpi-inf.mpg.de/departments/automation-of-logic/people/christoph-weidenbach/"]
+        - ["Talia Ringer", "https://dependenttyp.es/"]
+        - ["Sylvie Boldo", "https://pages.saclay.inria.fr/sylvie.boldo/"]
+    - title: {en: neurosymbolic nlp, es: PLN neurosimbólico}
+      people:
+        - ["Kartik Chandra", "https://cs.stanford.edu/~kach/"]
+        - ["Kyle Richardson", "https://www.nlp-kyle.com/"]
+        - ["Maddy Bowers", "https://mlb2251.github.io/"]
+        - ["Maria Leonor Pacheco", "https://blast-cu.github.io/mlpacheco/"]
+        - ["Vivek Srikumar", "https://svivek.com/"]
+        - ["Xuan (Tan Zhi Xuan)", "https://ztangent.github.io/"]
+    - title: {en: probabilistic programming, es: programación probabilística}
+      people:
+        - ["Alex Lew", "https://alexlew.net/"]
+        - ["Ben Lipkin", "https://benlipkin.github.io/index.html"]
+    - title: {en: programming languages, es: lenguajes de programación}
+      people:
+        - ["Stephen Mell", "https://stephenmell.github.io/"]
+
+software:
+  title: {en: COOL SOFTWARE, es: COOL SOFTWARE}
+  intro:
+    en: these are some cool tools i use, and i think are worth checking out if they fit any of your needs.
+    es: estas son algunas herramientas que uso y que creo que vale la pena revisar si se adaptan a alguna de tus necesidades.
+  groups:
+    - title: {en: command-line, es: línea de comandos}
+      tools:
+        - name: espanso
+          url: https://espanso.org/
+          text:
+            en: define your own system-wide text completions in a custom yaml file. more advanced features allow you to execute shell commands by just typing whatever string you define.
+            es: te permite definir tus propias sustituciones de texto a nivel de sistema en un archivo yaml personalizado. también tiene características más avanzadas que te permiten ejecutar comandos de shell automáticamente a partir de tus archivos yaml.
+        - name: F2
+          url: https://f2.freshman.tech/
+          text:
+            en: a CLI tool for batch renaming files and directories quickly and safely.
+            es: herramienta para tu terminal que te permite renombrar archivos y directorios en lote de forma rápida y segura.
+        - name: jq
+          url: https://jqlang.github.io/jq/
+          text:
+            en: a CLI json processor with functional syntax. it's very cool for visualizing json objects.
+            es: un procesador de json para shell con sintaxis funcional. es muy útil para entender los contenidos de tus objetos json.
+        - name: Stirling-PDF
+          url: https://github.com/Stirling-Tools/Stirling-PDF
+          text:
+            en: a locally hosted app with tons of features for modifying, editing, and exporting PDFs.
+            es: una aplicación alojada localmente con muchas funcionalidades para modificar, editar y exportar PDFs.
+        - name: typst
+          url: https://typst.app/
+          text:
+            en: a markup-based typesetting language designed to resolve LaTeX ambiguities, and with a simpler syntax.
+            es: un lenguaje de composición tipográfica basado en marcado diseñado para resolver las ambigüedades de LaTeX, y con una sintaxis más simple.
+    - title: {en: python, es: python}
+      tools:
+        - name: uv
+          url: https://docs.astral.sh/uv/
+          text:
+            en: a super fast dependency, python version installer and manager. it's also a great way to manage your project environments (way better than virtualenv and poetry, IMO.)
+            es: un muy eficiente instalador y gestor de dependencias y versiones de python. en mi opinión, es la manera de gestionar los entornos de tus proyectos de python.
+    - title: {en: LaTeX, es: LaTeX}
+      tools:
+        - name: detexify
+          url: https://detexify.kirelabs.org/classify.html
+          text:
+            en: a simple web/mac os app that takes as input a handwritten drawing, and returns the equivalent LaTeX command.
+            es: una aplicación web/mac os simple que toma como entrada un dibujo a mano alzada, y devuelve el comando LaTeX equivalente.
+        - name: tectonic
+          url: https://github.com/tectonic-typesetting/tectonic
+          text:
+            en: a rust-based LaTeX engine.
+            es: un compilador de LaTeX basado en rust.
+
+footer:
+  fork:
+    en: this site is a fork of <a href="https://github.com/owickstrom/the-monospace-web">the monospace web</a>.
+    es: este sitio es un fork de <a href="https://github.com/owickstrom/the-monospace-web">the monospace web</a>.

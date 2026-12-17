@@ -1,35 +1,38 @@
 .PHONY: all clean serve deploy pdfs
 
-# cv pages are served as web pages at /cv/, /cv/es/, /cv/academic/ and /cv/academic/es/.
-# each one's pdf is printed from the same html (its print stylesheet), so the two cannot drift.
+# every html page except 404 and admin is rendered by scripts/build_pages.py: the homepage at / and /es/,
+# and the cvs at /cv/, /cv/es/, /cv/academic/ and /cv/academic/es/. facts live once in data/cv.yaml.
+# each cv's pdf is printed from its html (its print stylesheet), so the two cannot drift.
 CV_PAGES := build/cv/index.html build/cv/es/index.html build/cv/academic/index.html build/cv/academic/es/index.html
+PAGES := build/index.html build/es/index.html $(CV_PAGES)
 CV_PDFS := files/cv/juan_vasquez_resume_en.pdf files/cv/juan_vasquez_resume_es.pdf files/cv/juan_vasquez_academic_cv.pdf files/cv/juan_vasquez_academic_cv_es.pdf
 CV_STYLE := assets/styles/cv.css $(wildcard assets/styles/fonts/*.woff2)
+# a commit rewrites the git index; the pages show the date of the last commit that changed them, so it reruns the generator.
+GIT_INDEX := $(shell git rev-parse --git-path index)
 
 # any chromium browser prints the pdfs; override with `make CHROME=/path/to/chrome`.
 CHROME ?= /Applications/Brave Browser.app/Contents/MacOS/Brave Browser
 
-all: build/index.html build/404.html build/robots.txt build/_redirects build/admin build/styles build/scripts build/images $(CV_PAGES) build/files
+all: build/.pages build/404.html build/robots.txt build/_redirects build/admin build/styles build/scripts build/images build/files
 
 pdfs: $(CV_PDFS)
 
 clean:
 	rm -rf build/
 
-build/index.html: content/index.html Makefile
-	@mkdir -p build
-	sed 's|href="reset.css"|href="styles/reset.css"|g' content/index.html | \
-	sed 's|href="index.css"|href="styles/index.css"|g' | \
-	sed 's|src="translations.js"|src="scripts/translations.js"|g' | \
-	sed 's|src="analytics.js"|src="scripts/analytics.js"|g' | \
-	sed 's|src="index.js"|src="scripts/index.js"|g' > build/index.html
+# the generator rewrites only pages whose html changed, so their timestamps (and the pdfs) stay put otherwise.
+build/.pages: scripts/build_pages.py data/*.yaml templates/*.html $(GIT_INDEX)
+	uv run --quiet python scripts/build_pages.py
+	@touch $@
+
+$(PAGES): build/.pages
 
 # cloudflare pages serves this with a real 404 status for unmatched paths.
 # without it, pages falls back to index.html with a 200 (a soft 404).
 build/404.html: content/404.html Makefile
 	@mkdir -p build
-	sed 's|href="reset.css"|href="styles/reset.css"|g' content/404.html | \
-	sed 's|href="index.css"|href="styles/index.css"|g' | \
+	sed 's|href="reset.css"|href="/styles/reset.css"|g' content/404.html | \
+	sed 's|href="index.css"|href="/styles/index.css"|g' | \
 	sed 's|src="analytics.js"|src="/scripts/analytics.js"|g' > build/404.html
 
 # served verbatim at /robots.txt. without it cloudflare answers with its own
@@ -54,11 +57,7 @@ build/styles: assets/styles/*.css assets/styles/fonts/*
 	cp assets/styles/*.css build/styles/
 	cp assets/styles/fonts/*.woff2 build/styles/fonts/
 
-# cv pages use paths relative to themselves, so they work from file:// for printing as well as when served.
-build/cv/%: content/cv/%
-	@mkdir -p $(dir $@)
-	cp $< $@
-
+# cv pages use paths relative to themselves, so they print from file:// as well as being served.
 define print_pdf
 	@mkdir -p $(dir $@)
 	"$(CHROME)" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
@@ -77,10 +76,9 @@ files/cv/juan_vasquez_academic_cv.pdf: build/cv/academic/index.html $(CV_STYLE) 
 files/cv/juan_vasquez_academic_cv_es.pdf: build/cv/academic/es/index.html $(CV_STYLE) | build/styles build/scripts
 	$(print_pdf)
 
-build/scripts: assets/scripts/*.js content/translations.js
+build/scripts: assets/scripts/*.js
 	@mkdir -p build/scripts
 	cp assets/scripts/*.js build/scripts/
-	cp content/translations.js build/scripts/
 
 build/images: assets/images/*
 	@mkdir -p build/images
