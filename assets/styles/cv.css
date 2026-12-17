@@ -602,10 +602,12 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   h2, h3, .job-head, .org { break-after: avoid-page; }
   li, .entry, .skills p { break-inside: avoid-page; }
 
-  /* résumés hold to three pages: a slightly smaller type, a narrower title column,
+  /* résumés hold to two pages: a slightly smaller type, a narrower title column,
      and skill labels run into their lines instead of sitting above them. */
   .cv-resume { page: resume; font-size: 9pt; line-height: 1.4; }
   .cv-resume section { grid-template-columns: 0.85in minmax(0, 1fr); column-gap: 12pt; padding: 6pt 0 3pt; }
+  /* long spanish titles (publicaciones, habilidades) break inside the narrow title column. */
+  .cv-resume section > h2 { font-size: 11pt; hyphens: auto; overflow-wrap: anywhere; }
   .cv-resume .job + .job { margin-top: 3pt; padding-top: 3pt; }
   .cv-resume .note, .cv-resume .entry .where { font-size: 9pt; }
   .cv-resume .job li, .cv-resume section > ul li { margin-bottom: 1.5pt; }
@@ -619,13 +621,76 @@ a.pub-title, .pub-authors, .pub-venue { display: block; }
   .cv-resume .job li { break-inside: auto; orphans: 2; widows: 2; }
   .cv-resume ol.pubs li { margin-bottom: 2pt; }
   .cv-resume .skills .skill-row { margin-bottom: 2pt; }
-  /* résumé honors: the role label runs in before the venue, one line per item. */
-  .cv-resume #honors .kicker { display: inline; }
-  .cv-resume #honors .kicker::after { content: " · "; }
-  .cv-resume #honors .entry { padding: 0.5pt 0; }
-  .cv-resume #honors h3 { display: none; }
-  /* the spanish résumé runs longer: a hair less leading keeps it at three pages. */
+  /* résumé community: the role label runs in before the venue, one line per item. */
+  .cv-resume #community .kicker { display: inline; }
+  .cv-resume #community .kicker::after { content: " · "; }
+  .cv-resume #community .entry { padding: 0.5pt 0; }
+  .cv-resume #community h3 { display: none; }
+  /* the spanish résumé runs longer: a hair less leading keeps it at two pages. */
   html[lang="es"] .cv-resume { line-height: 1.36; }
 }
 
 @page resume { margin: 0.45in 0.5in 0.5in; }
+
+/* ---------- the two documents are told apart at a glance ---------- */
+/* the résumé keeps the sans, two-column layout above; the academic cv below is a classic curriculum
+   vitae: a serif text face, one column, section titles in spaced capitals over a rule, dates in the
+   left margin. charter ships with macos and ios (the pdfs are printed with it); other systems get
+   their own book serif, so the pages still make no third-party requests. */
+
+/* the label above the name says which document this is. */
+.doc-kind { margin-bottom: 6px; font: 400 11.5px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pub-type { display: block; margin-top: 2px; font: 400 11px/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+.cv-academic {
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-family: var(--serif);
+}
+.cv-academic .cv-bar, .cv-academic .cv-toc { font-family: var(--sans); }
+.cv-academic h1 { font-family: var(--serif); font-weight: 700; letter-spacing: 0; }
+
+@media screen {
+  .cv-academic section { display: block; max-width: 62rem; }
+  .cv-academic section > h2 { position: static; margin: 0 0 22px; padding-bottom: 8px; border-bottom: 1px solid var(--strong); font: 600 15px/1.3 var(--serif); letter-spacing: 0.14em; text-transform: uppercase; }
+  .cv-academic .kicker { font: italic 400 15.5px/1.5 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .cv-academic h3 { font: italic 400 15.5px var(--serif); color: var(--ink); }
+  .cv-academic .venue, .cv-academic .venue.venue-job { font-size: 18px; letter-spacing: 0; }
+  .cv-academic ol.pubs a.pub-title, .cv-academic ol.pubs span.pub-title { display: block; font-size: 17px; font-weight: 600; color: var(--strong); }
+  .cv-academic .pub-type { font: italic 400 15px/1.5 var(--serif); letter-spacing: 0; text-transform: none; }
+  /* research projects and other lists read as prose: an italic topic over its sentences, no inset rule. */
+  .cv-academic .job > ul:has(> li > b:first-child), .cv-academic .job > ul:not(:has(> li > b:first-child)) { display: block; padding-left: 0; border-left: 0; }
+  .cv-academic .job > ul > li:has(> b:first-child) { display: block; margin-bottom: 14px; }
+  .cv-academic .job li > b:first-child { display: block; margin-bottom: 4px; padding: 0; font: italic 400 16px/1.5 var(--serif); letter-spacing: 0; text-transform: none; color: var(--strong); }
+  .cv-academic .job li .detail ul.points li, .cv-academic .job > ul > li:not(:has(> b:first-child)) { font-size: 16px; line-height: 1.6; }
+  .cv-academic .skills .skill-row { padding-left: 0; border-left: 0; }
+  .cv-academic .skills .skill-row > b { font: italic 400 16px/1.5 var(--serif); letter-spacing: 0; text-transform: none; color: var(--strong); }
+}
+
+@media screen and (min-width: 761px) {
+  .cv-academic .entry, .cv-academic .job-head { grid-template-columns: 13rem minmax(0, 1fr); column-gap: 24px; }
+  .cv-academic .entry .what, .cv-academic .job-head .kicker { grid-column: 2; grid-row: 1; }
+  .cv-academic .job-head .venue { grid-column: 2; grid-row: 2; }
+  .cv-academic .job-head .venue-sub { grid-column: 2; grid-row: 3; }
+  .cv-academic .job-head .what .where { grid-column: 2; grid-row: 4; text-align: left; white-space: normal; }
+  .cv-academic .entry .dates, .cv-academic .job-head .dates { grid-column: 1; grid-row: 1; text-align: left; white-space: nowrap; }
+  .cv-academic .job > :not(.job-head), .cv-academic section > h3, .cv-academic ol.pubs, .cv-academic section > p, .cv-academic .skill-row { margin-left: calc(13rem + 24px); }
+  .cv-academic .job li { display: block; }
+  .cv-academic .job li > b:first-child { margin-bottom: 4px; font-style: italic; font-weight: 400; }
+  .cv-academic .skills .skill-row { grid-template-columns: 11rem minmax(0, 1fr); }
+}
+
+@media print {
+  .cv-academic { font-size: 10pt; line-height: 1.4; }
+  .cv-academic section { display: block; padding: 8pt 0 3pt; border-bottom: 0; }
+  .cv-academic section > h2 { margin: 0 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #000; font: 600 9.6pt/1.3 var(--serif); letter-spacing: 0.12em; text-transform: uppercase; }
+  .cv-academic .entry, .cv-academic .job-head { grid-template-columns: 1.7in minmax(0, 1fr); column-gap: 10pt; }
+  .cv-academic .entry .what, .cv-academic .job-head .what { grid-column: 2; grid-row: 1; }
+  .cv-academic .entry .dates, .cv-academic .job-head .dates { grid-column: 1; grid-row: 1; text-align: left; white-space: nowrap; font-size: 8.6pt; }
+  .cv-academic .job > :not(.job-head), .cv-academic section > h3, .cv-academic ol.pubs, .cv-academic section > p, .cv-academic .skill-row { margin-left: calc(1.7in + 10pt); }
+  .cv-academic .kicker { font: italic 400 9.6pt/1.4 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .cv-academic h3 { font: italic 400 9.6pt var(--serif); color: var(--ink); }
+  .cv-academic .pub-type { display: inline; margin: 0; font: italic 400 9pt var(--serif); letter-spacing: 0; text-transform: none; }
+  .cv-academic .pub-type::after { content: ". "; }
+  .cv-academic span.pub-title { font-weight: 600; color: var(--strong); }
+  .doc-kind { margin-bottom: 2pt; font-size: 7pt; }
+}

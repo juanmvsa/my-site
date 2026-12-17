@@ -5,7 +5,6 @@ url: https://juan-vasquez.com
 person:
   name: Juan Vásquez
   email: contact@juan-vasquez.com
-  phone: +52 55 6060 1123
 
 # served paths, relative to the site root; "" is the root itself.
 paths:
@@ -39,3 +38,10 @@ ui:
   privacy:
     en: "privacy: this site counts visits itself, with no third parties and no ip addresses stored. it keeps the pages viewed, the referring site, approximate location, and browser and screen details for 13 months. a random id that recognises returning visitors is stored only with your consent where the law requires it, and Do Not Track or Global Privacy Control stop the counting."
     es: "privacidad: este sitio cuenta sus visitas por su cuenta, sin terceros y sin guardar direcciones ip. conserva las páginas vistas, el sitio de procedencia, la ubicación aproximada y datos del navegador y la pantalla durante 13 meses. un id aleatorio que reconoce a quien vuelve solo se guarda con tu consentimiento donde la ley lo exige, y Do Not Track o Global Privacy Control detienen el conteo."
+  # labels for a publication's type, shown on the academic cv.
+  pub_types:
+    preprint: {en: Preprint, es: Preprint}
+    journal: {en: Journal article, es: Artículo de revista}
+    workshop: {en: Workshop paper, es: Artículo de workshop}
+    overview: {en: Shared-task overview (journal), es: Panorama de tarea compartida (revista)}
+    shared-task: {en: Shared-task system paper, es: Artículo de sistema en tarea compartida}

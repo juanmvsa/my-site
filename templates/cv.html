@@ -45,6 +45,7 @@
 <main>
 <header class="cv-head">
 <div class="who">
+<p class="doc-kind">{{ t(doc.kind) }}</p>
 <h1>{{ person.name }}</h1>
 <p class="role">{{ t(doc.role) }}</p>
 {%- if doc.interests %}
@@ -79,9 +80,10 @@
   {%- if e.facts %}
   <dl class="facts">{% for term, value in e.facts %}<dt>{{ t(term) }}</dt><dd>{{ t(value) }}</dd>{% endfor %}</dl>
   {%- endif %}
-  {%- if e["items"] %}
+  {%- set items = e[sec.detail] if sec.detail else e["items"] %}
+  {%- if items %}
   <ul>
-    {%- for it in e["items"] %}
+    {%- for it in items %}
     {%- if it.title %}
     <li><b>{{ t(it.title) }}</b>
       <div class="detail"><ul class="points">
@@ -100,7 +102,10 @@
 {%- elif b.pubs %}
 <ol class="pubs"{% if b.start %} start="{{ b.start }}"{% endif %}>
   {%- for key in b.pubs %}{% set p = pub(key) %}
-  <li><a class="pub-title" href="{{ p.url }}">{{ t(p.title) }}</a> <span class="pub-authors">{{ t(p.short_authors if name == "resume" else p.authors) }}</span> <span class="pub-venue">{{ t(p.short_venue if name == "resume" else p.venue) }}</span></li>
+  {%- set short = name == "resume" and p.short_venue %}
+  <li>{% if p.url %}<a class="pub-title" href="{{ p.url }}">{{ t(p.title) }}</a>{% else %}<span class="pub-title">{{ t(p.title) }}</span>{% endif %}
+    {%- if p.authors %} <span class="pub-authors">{{ t(p.short_authors if short else p.authors) }}</span>{% endif %}
+    {%- if name == "academic" and p.type != "in-preparation" %} <span class="pub-type">{{ t(ui.pub_types[p.type]) }}</span>{% endif %} <span class="pub-venue">{{ t(p.short_venue if short else p.venue) }}</span></li>
   {%- endfor %}
 </ol>
 {%- elif b.skill %}{% set s = skills[b.skill] %}

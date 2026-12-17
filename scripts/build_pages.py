@@ -111,7 +111,9 @@ def main():
     }
 
     academic_sections = {sec["id"]: sec for sec in cv["documents"]["academic"]["sections"]}
-    teaching_blocks = [b for b in academic_sections["teaching"]["blocks"] if "entry" in b]
+    teaching_blocks = [b for b in academic_sections["teaching"]["blocks"] if b.get("entry", "").startswith("teaching.")]
+    # work in preparation has no year yet and stays off the homepage's dated list.
+    dated_publications = [k for k, p in cv["publications"].items() if p.get("type") != "in-preparation"]
 
     written = []
     for lang in LANGS:
@@ -125,8 +127,6 @@ def main():
             email = site["person"]["email"]
             if value == "@email":
                 return f'<a href="mailto:{email}">{email}</a>'
-            if value == "@phone":
-                return site["person"]["phone"]
             return t(value, lang)
 
         common = {
@@ -182,7 +182,7 @@ def main():
             "updated_stamp": stamp_date(updated["home"], lang),
             "updated_iso": updated["home"].isoformat(),
             "period": period,
-            "publications_by_year": by_year(cv["publications"], lambda k: t(cv["publications"][k]["venue"], "en")),
+            "publications_by_year": by_year(dated_publications, lambda k: t(cv["publications"][k]["venue"], "en")),
             "teaching_by_year": by_year([b["entry"] for b in teaching_blocks], lambda k: t(cv["entries"][k]["dates"], "en")),
             "other_work_by_year": by_year(home["other_work"], lambda k: t(cv["entries"][k]["dates"], "en")),
             "cv_stamps": {name: stamp_date(updated[name], lang) for name in ("resume", "academic")},

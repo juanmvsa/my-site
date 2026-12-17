@@ -109,8 +109,14 @@ Values may contain HTML (links, `<i>`, `<b>`).
   the academic CV's education and employment, the résumé's experience and its education (whose
   month names the generator shortens). The homepage's publications, teaching table and
   "other work" come from the same entries.
-- **When the résumé words something differently,** the entry carries a `resume:` block with just
-  the fields that differ (for example the PhD job's title and place).
+- **The two CVs are written for different readers.** The résumé (industry hiring, 2 pages, sans,
+  two columns) and the academic CV (research positions, about 6 pages, serif, dates in the left
+  margin) share titles, dates, places and publications, but a job describes itself per audience:
+  `industry:` holds the résumé's bullets, `research:` the academic CV's research projects
+  (question, method, finding) and `summary:` its one-line entry under "Industry experience".
+  A section's `detail:` picks which one its jobs show.
+- **When the résumé words a shared field differently,** the entry carries a `resume:` block with
+  just the fields that differ (for example the PhD job's title and place).
 - **Each CV's layout** is `documents.resume` / `documents.academic` in `data/cv.yaml`: the head,
   the section menu, and the sections with the entries they list, in order.
 - **The homepage's "other work"** is the list `other_work` in `data/home.yaml`, newest first;
@@ -129,14 +135,15 @@ changed the page's inputs, or today while those inputs have uncommitted changes.
 1. Run `make` (or `make serve`). It regenerates the pages, rewrites only those whose HTML
    changed, and reprints a PDF only when its page or `assets/styles/cv.css` changed, using headless
    Brave. Check the page count did not grow:
-   `pdfinfo files/cv/*.pdf | grep Pages` (academic 7 in both languages, résumés 3 each).
+   `pdfinfo files/cv/*.pdf | grep Pages` (academic 6 in both languages, résumés 2 each).
 2. Commit the data and the reprinted PDFs, then `make deploy`.
 
-All four CV pages share `assets/styles/cv.css`: black and white, dark on screen
+All four CV pages share `assets/styles/cv.css`; its last part sets the academic CV apart
+(Charter or the system's book serif, one column, spaced capitals over a rule). Black and white, dark on screen
 and black on white in print. It has two halves: screen rules for the web page and
 print rules that set the PDF's letter-size layout. A change meant for one should
 not touch the other. In print, `.cv-resume` rules (and the `resume` named page)
-tighten the résumés so they stay at 3 pages. The fonts (Geist and Geist Mono, with
+tighten the résumés so they stay at 2 pages. The fonts (Geist and Geist Mono, with
 their license) are served from `/styles/fonts/` so the pages make no third-party
 requests and print the same offline. Old dated PDF URLs that were shared before the CVs became pages are
 301-redirected to the current PDFs by `content/_redirects`.
